@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>+Inclusão — Conectando famílias, profissionais e oportunidades</title>
+<meta name="description" content="+Inclusão: o maior portal de inclusão da cidade. Encontre profissionais, terapias, escolas, direitos, eventos e informações para crianças e adolescentes com deficiência.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffffff'/%3E%3Cpath d='M32 8c4 0 6 3 6 6.5 0 2-1 3.5-1 5 0 1.5 1.5 2.5 3 2.5 3.5 0 6.5 2 6.5 6S43.5 34 40 34c-1.5 0-3 1-3 2.5s1 3 1 5c0 3.5-3 6.5-6.5 6.5S25 45 25 41.5c0-2 1-3.5 1-5s-1.5-2.5-3-2.5c-3.5 0-6.5-2-6.5-6s3-6 6.5-6c1.5 0 3-1 3-2.5s-1-3-1-5C25 11 28 8 32 8z' fill='%233B82F6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3B82F6">
+<style>
+/* ============================================================
+   +INCLUSÃO — DESIGN TOKENS
+   ============================================================ */
+:root{
+  --blue:#3B82F6;
+  --blue-600:#2563EB;
+  --green:#22C55E;
+  --green-600:#16A34A;
+  --yellow:#FACC15;
+  --orange:#FB923C;
+  --red:#EF4444;
+  --white:#FFFFFF;
+
+  --bg:#F6F8FC;
+  --surface:#FFFFFF;
+  --surface-2:#F0F4FA;
+  --text:#132039;
+  --text-soft:#51607A;
+  --border:#E4EAF3;
+  --shadow: 0 1px 2px rgba(19,32,57,.04), 0 8px 24px rgba(19,32,57,.06);
+  --shadow-lg: 0 12px 32px rgba(19,32,57,.12), 0 2px 8px rgba(19,32,57,.06);
+  --radius-sm:12px;
+  --radius:20px;
+  --radius-lg:28px;
+  --font-display:'Baloo 2', system-ui, sans-serif;
+  --font-body:'Inter', system-ui, sans-serif;
+  --fs-scale:1;
+  --header-h:76px;
+}
+[data-theme="dark"]{
+  --bg:#0E1526;
+  --surface:#161F35;
+  --surface-2:#1E2A47;
+  --text:#EAF0FB;
+  --text-soft:#9DACC9;
+  --border:#263457;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,.45);
+}
+body.contrast{
+  --bg:#000000;
+  --surface:#000000;
+  --surface-2:#111111;
+  --text:#FFFFFF;
+  --text-soft:#FFFF00;
+  --border:#FFFFFF;
+  --blue:#4EA1FF;
+  --green:#4CFF7A;
+  --yellow:#FFEA00;
+  --orange:#FFB347;
+  --red:#FF5C5C;
+}
+body.contrast .card, body.contrast .surface{ border:2px solid #FFFFFF !important; }
+body.contrast a, body.contrast button{ text-decoration:underline; }
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  font-size:calc(16px * var(--fs-scale));
+  line-height:1.55;
+  transition:background .25s ease, color .25s ease;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{ font-family:var(--font-display); font-weight:700; letter-spacing:.2px; margin:0 0 .4em; }
+p{margin:0 0 1em;}
+a{color:inherit;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--orange); outline-offset:2px; border-radius:6px;}
+
+.skip-link{
+  position:absolute; left:-9999px; top:0; background:var(--blue); color:#fff; padding:12px 20px;
+  z-index:2000; border-radius:0 0 10px 0; font-weight:700;
+}
+.skip-link:focus{ left:0; }
+
+.container{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+/* ---------- puzzle signature bits ---------- */
+.puzzle-bullet{
+  display:inline-block; width:10px; height:10px; margin-right:8px;
+  background:var(--blue); border-radius:3px 3px 3px 3px;
+  position:relative;
+}
+.puzzle-bullet::after{
+  content:''; position:absolute; width:5px; height:5px; background:inherit; border-radius:50%;
+  top:-3px; left:2.5px;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display);
+  font-size:.8rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--blue-600);
+  background:color-mix(in srgb, var(--blue) 12%, transparent); padding:6px 14px 6px 10px; border-radius:100px;
+}
+[data-theme="dark"] .eyebrow{ color:#8FC0FF; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header.site{
+  position:sticky; top:0; z-index:900;
+  background:color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  height:var(--header-h);
+}
+.header-inner{ height:100%; display:flex; align-items:center; gap:22px; }
+.logo{ display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.3rem; flex-shrink:0; }
+.logo svg{width:40px;height:40px;}
+.logo .slogan-hide{display:none;}
+nav.main-nav{ display:flex; gap:2px; flex:1; overflow-x:auto; scrollbar-width:none; }
+nav.main-nav::-webkit-scrollbar{display:none;}
+nav.main-nav button{
+  background:none; border:none; padding:10px 14px; border-radius:100px; font-weight:600; font-size:.92rem;
+  color:var(--text-soft); white-space:nowrap; transition:.18s;
+}
+nav.main-nav button:hover{ background:var(--surface-2); color:var(--text); }
+nav.main-nav button.active{ background:var(--blue); color:#fff; }
+.header-actions{ display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.icon-btn{
+  width:38px; height:38px; border-radius:50%; border:1px solid var(--border); background:var(--surface);
+  display:flex; align-items:center; justify-content:center; color:var(--text-soft); font-size:.85rem; transition:.18s;
+}
+.icon-btn:hover{ color:var(--blue); border-color:var(--blue); transform:translateY(-1px); }
+.icon-btn.on{ background:var(--blue); color:#fff; border-color:var(--blue); }
+.menu-toggle{display:none;}
+
+/* a11y bar */
+.a11y-bar{ background:var(--surface-2); border-bottom:1px solid var(--border); font-size:.82rem; }
+.a11y-bar .container{ display:flex; align-items:center; gap:14px; padding:6px 24px; flex-wrap:wrap; }
+.a11y-bar button{ background:none; border:none; color:var(--text-soft); font-weight:600; display:flex; gap:6px; align-items:center; padding:4px 8px; border-radius:8px; }
+.a11y-bar button:hover{ color:var(--blue); background:var(--surface); }
+
+/* search overlay */
+.search-overlay{
+  position:fixed; inset:0; background:rgba(10,15,30,.55); backdrop-filter:blur(4px); z-index:1500;
+  display:none; align-items:flex-start; justify-content:center; padding:10vh 20px;
+}
+.search-overlay.open{display:flex;}
+.search-box{ background:var(--surface); width:100%; max-width:640px; border-radius:var(--radius); box-shadow:var(--shadow-lg); overflow:hidden; }
+.search-box input{ width:100%; border:none; padding:22px 24px; font-size:1.15rem; background:transparent; color:var(--text); }
+.search-box input:focus{outline:none;}
+.search-results{ max-height:50vh; overflow:auto; border-top:1px solid var(--border); }
+.search-result{ padding:14px 24px; display:flex; gap:12px; align-items:center; border-bottom:1px solid var(--border); }
+.search-result:hover{ background:var(--surface-2); cursor:pointer; }
+.search-empty{ padding:24px; color:var(--text-soft); text-align:center; }
+
+/* ============================================================
+   BUTTONS / CHIPS
+   ============================================================ */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; justify-content:center; padding:13px 22px; border-radius:100px;
+  font-weight:700; font-size:.95rem; border:none; transition:.2s; text-decoration:none;
+}
+.btn-primary{ background:var(--blue); color:#fff; box-shadow:0 8px 20px -6px color-mix(in srgb, var(--blue) 60%, transparent);}
+.btn-primary:hover{ background:var(--blue-600); transform:translateY(-2px); }
+.btn-green{ background:var(--green); color:#08331a; }
+.btn-green:hover{ background:var(--green-600); transform:translateY(-2px); }
+.btn-yellow{ background:var(--yellow); color:#3a2c00; }
+.btn-orange{ background:var(--orange); color:#3a1c00; }
+.btn-red{ background:var(--red); color:#fff; }
+.btn-outline{ background:transparent; border:2px solid var(--border); color:var(--text); }
+.btn-outline:hover{ border-color:var(--blue); color:var(--blue); }
+.btn-ghost{ background:var(--surface-2); color:var(--text); }
+.btn-sm{ padding:9px 16px; font-size:.85rem; }
+.btn-block{width:100%;}
+.chip{
+  display:inline-flex; align-items:center; gap:6px; padding:8px 16px; border-radius:100px; border:1px solid var(--border);
+  background:var(--surface); font-weight:600; font-size:.85rem; color:var(--text-soft); transition:.15s;
+}
+.chip:hover{border-color:var(--blue);}
+.chip.active{ background:var(--blue); color:#fff; border-color:var(--blue); }
+
+/* ============================================================
+   LAYOUT — VIEWS
+   ============================================================ */
+main{min-height:60vh;}
+.view{display:none;}
+.view.active{display:block;}
+.section{ padding:64px 0; }
+.section-head{ max-width:680px; margin-bottom:36px; }
+.section-head p{color:var(--text-soft); font-size:1.05rem;}
+
+/* HERO */
+.hero{
+  position:relative; overflow:hidden; padding:72px 0 90px;
+  background:
+    radial-gradient(720px 420px at 85% -10%, color-mix(in srgb, var(--yellow) 30%, transparent), transparent),
+    radial-gradient(600px 400px at -5% 20%, color-mix(in srgb, var(--green) 22%, transparent), transparent),
+    var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; }
+.hero h1{ font-size:clamp(2.2rem,4.5vw,3.4rem); line-height:1.05; margin-bottom:.35em; }
+.hero h1 span{ color:var(--blue); }
+.hero p.lead{ font-size:1.15rem; color:var(--text-soft); max-width:520px; }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.hero-illustration{ position:relative; display:flex; align-items:center; justify-content:center; }
+.puzzle-orbit{ position:relative; width:100%; max-width:420px; aspect-ratio:1; }
+.puzzle-orbit svg{ animation:float 6s ease-in-out infinite; }
+@keyframes float{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+@media (prefers-reduced-motion: reduce){ .puzzle-orbit svg{animation:none;} .card{transition:none !important;} }
+
+.quick-links{ display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-top:46px; }
+.quick-link{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px 16px; text-align:center;
+  box-shadow:var(--shadow); transition:.22s; display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.quick-link:hover{ transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:transparent; }
+.quick-link .ic{ width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:#fff; }
+.quick-link span{font-weight:700; font-size:.88rem;}
+
+/* CARDS */
+.grid{ display:grid; gap:22px; }
+.grid.cols-3{ grid-template-columns:repeat(3,1fr); }
+.grid.cols-2{ grid-template-columns:repeat(2,1fr); }
+.grid.cols-4{ grid-template-columns:repeat(4,1fr); }
+
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow);
+  transition:.22s; overflow:hidden; display:flex; flex-direction:column;
+}
+.card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+
+/* Profissional card */
+.pro-card .pro-top{ padding:22px 22px 0; display:flex; gap:14px; align-items:flex-start; }
+.avatar{
+  width:60px;height:60px;border-radius:16px;flex-shrink:0; display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:1.3rem; color:#fff;
+}
+.pro-name{font-weight:700; font-size:1.05rem;}
+.pro-spec{font-size:.85rem; color:var(--blue-600); font-weight:600;}
+.fav-btn{ margin-left:auto; background:none; border:none; color:var(--text-soft); font-size:1.1rem; }
+.fav-btn.active{ color:var(--red); }
+.pro-body{ padding:14px 22px; flex:1; }
+.pro-desc{ color:var(--text-soft); font-size:.9rem; }
+.pro-meta{ list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:6px; font-size:.85rem; color:var(--text-soft); }
+.pro-meta li{ display:flex; gap:8px; align-items:center; }
+.pro-meta i{ width:16px; color:var(--blue); }
+.pro-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;}
+.tag{ font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:100px; }
+.tag.sus{ background:color-mix(in srgb,var(--green) 18%,transparent); color:var(--green-600); }
+.tag.part{ background:color-mix(in srgb,var(--blue) 15%,transparent); color:var(--blue-600); }
+.tag.conv{ background:color-mix(in srgb,var(--orange) 18%,transparent); color:#9a4a10; }
+.pro-foot{ padding:16px 22px 22px; display:flex; gap:8px; border-top:1px solid var(--border); margin-top:10px; }
+.pro-foot .btn{flex:1;}
+.stars{color:var(--yellow); font-size:.8rem;}
+
+/* Filters bar */
+.filters{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow);
+  margin-bottom:28px; position:sticky; top:calc(var(--header-h) + 12px); z-index:50;
+}
+.filters-row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.filters select, .filters input[type=text]{
+  padding:10px 14px; border-radius:100px; border:1px solid var(--border); background:var(--surface-2); color:var(--text);
+  font-size:.85rem; font-weight:600;
+}
+.filters-chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.results-count{ color:var(--text-soft); font-size:.9rem; margin-bottom:16px; }
+
+/* Terapias */
+.terapia-card{padding:26px;}
+.terapia-card .ic{ width:52px;height:52px;border-radius:16px; display:flex;align-items:center;justify-content:center; color:#fff; font-size:1.3rem; margin-bottom:14px;}
+.terapia-meta{ display:flex; gap:16px; font-size:.82rem; color:var(--text-soft); margin:10px 0; flex-wrap:wrap; }
+.terapia-meta b{color:var(--text);}
+details.faq{ border-top:1px solid var(--border); padding:12px 0; }
+details.faq summary{ font-weight:700; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+details.faq summary::-webkit-details-marker{display:none;}
+details.faq summary::after{ content:'+'; font-size:1.3rem; color:var(--blue); }
+details.faq[open] summary::after{ content:'–'; }
+details.faq p{ color:var(--text-soft); margin-top:10px; font-size:.9rem; }
+
+/* Escolas */
+.school-card{padding:22px;}
+.school-feats{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0; }
+.feat{ display:flex; gap:8px; align-items:center; font-size:.83rem; padding:8px 10px; border-radius:10px; background:var(--surface-2); }
+.feat.yes i{color:var(--green);} .feat.no i{color:var(--red);}
+
+/* Direitos */
+.rights-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:26px; }
+.right-card{padding:24px;}
+.right-card h3{display:flex; align-items:center; gap:10px; font-size:1.05rem;}
+.right-card .steps{ margin:12px 0 0; padding-left:20px; color:var(--text-soft); font-size:.88rem;}
+.right-card .steps li{margin-bottom:6px;}
+.doc-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+
+/* Eventos */
+.event-card{}
+.event-banner{ height:130px; display:flex; align-items:center; justify-content:center; color:#fff; position:relative; }
+.event-banner .date-badge{ position:absolute; top:14px; left:14px; background:#fff; color:var(--text); border-radius:12px; padding:8px 12px; text-align:center; font-family:var(--font-display); line-height:1.1; box-shadow:var(--shadow); }
+.event-banner .date-badge .d{font-size:1.3rem; font-weight:800; display:block;}
+.event-banner .date-badge .m{font-size:.7rem; text-transform:uppercase; font-weight:700; color:var(--text-soft);}
+.event-body{padding:20px 22px;}
+.event-tag{ font-size:.72rem; font-weight:700; color:var(--blue-600); text-transform:uppercase; letter-spacing:.04em; }
+.event-meta{ font-size:.85rem; color:var(--text-soft); display:flex; gap:8px; align-items:center; margin:6px 0; }
+.event-foot{ display:flex; gap:8px; padding:0 22px 20px; }
+
+/* Avisos */
+.aviso-card{ padding:20px 22px; border-left:6px solid var(--green); }
+.aviso-card.medio{border-left-color:var(--yellow);}
+.aviso-card.alto{border-left-color:var(--red);}
+.aviso-level{ display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:.8rem; padding:5px 12px; border-radius:100px; margin-bottom:10px;}
+.aviso-level.baixo{background:color-mix(in srgb,var(--green) 18%,transparent); color:var(--green-600);}
+.aviso-level.medio{background:color-mix(in srgb,var(--yellow) 25%,transparent); color:#7a5b00;}
+.aviso-level.alto{background:color-mix(in srgb,var(--red) 15%,transparent); color:var(--red);}
+.legend{display:flex; gap:18px; flex-wrap:wrap; margin-bottom:26px;}
+.legend span{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--text-soft);}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;}
+
+/* Mapa */
+.map-wrap{ display:grid; grid-template-columns:1fr 340px; gap:24px; align-items:start; }
+.map-stage{
+  position:relative; border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow);
+  aspect-ratio:16/11; background:
+    linear-gradient(var(--surface-2) 1px, transparent 1px) 0 0/40px 40px,
+    linear-gradient(90deg, var(--surface-2) 1px, transparent 1px) 0 0/40px 40px,
+    var(--surface);
+}
+.map-river{ position:absolute; inset:0; }
+.map-pin{
+  position:absolute; width:34px; height:34px; border-radius:50% 50% 50% 4px; transform:translate(-50%,-100%) rotate(45deg);
+  display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); border:2px solid #fff; cursor:pointer; transition:.15s;
+}
+.map-pin i{ transform:rotate(-45deg); color:#fff; font-size:.85rem; }
+.map-pin:hover, .map-pin.active{ transform:translate(-50%,-100%) rotate(45deg) scale(1.18); z-index:20; }
+.map-legend{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+.map-legend .item{ display:flex; align-items:center; gap:10px; padding:8px 0; font-size:.85rem; border-bottom:1px solid var(--border); cursor:pointer; }
+.map-legend .item:last-child{border-bottom:none;}
+.map-legend .sw{ width:14px;height:14px;border-radius:4px; flex-shrink:0; }
+.map-info{ margin-top:16px; padding:16px; border-radius:var(--radius); background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); display:none; }
+.map-info.show{display:block;}
+
+/* Notícias */
+.news-card{ padding:22px; }
+.news-cat{ font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--orange); }
+.news-date{ font-size:.78rem; color:var(--text-soft); margin-left:8px;}
+
+/* Guia */
+.guide-hero{ display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+.timeline{ position:relative; padding-left:30px; }
+.timeline::before{ content:''; position:absolute; left:9px; top:6px; bottom:6px; width:2px; background:var(--border); }
+.tl-item{ position:relative; padding-bottom:28px; }
+.tl-item::before{ content:''; position:absolute; left:-30px; top:2px; width:20px; height:20px; border-radius:50%; background:var(--blue); border:4px solid var(--surface); box-shadow:0 0 0 2px var(--blue); }
+.tl-item h4{margin-bottom:4px;}
+.tl-item p{color:var(--text-soft); font-size:.92rem;}
+.download-card{ display:flex; align-items:center; gap:14px; padding:16px 18px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
+.download-card .ic{width:44px;height:44px;border-radius:12px; background:var(--red); color:#fff; display:flex;align-items:center;justify-content:center; flex-shrink:0;}
+
+/* Contato */
+.contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:36px; }
+.form-group{ margin-bottom:16px; }
+.form-group label{ display:block; font-weight:700; font-size:.88rem; margin-bottom:6px; }
+.form-group input, .form-group select, .form-group textarea{
+  width:100%; padding:13px 16px; border-radius:14px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-family:inherit; font-size:.95rem;
+}
+.form-group textarea{resize:vertical; min-height:110px;}
+.contact-cards{ display:flex; flex-direction:column; gap:14px; }
+.contact-mini{ display:flex; gap:14px; align-items:flex-start; padding:18px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
+.contact-mini .ic{ width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+
+/* Toast */
+.toast{
+  position:fixed; bottom:26px; left:50%; transform:translate(-50%,120%); background:var(--text); color:var(--bg);
+  padding:14px 22px; border-radius:100px; font-weight:600; box-shadow:var(--shadow-lg); z-index:2000; transition:.3s; display:flex; gap:10px; align-items:center;
+}
+.toast.show{transform:translate(-50%,0);}
+
+/* Empty state */
+.empty-state{ text-align:center; padding:60px 20px; color:var(--text-soft); }
+.empty-state i{ font-size:2.6rem; color:var(--border); margin-bottom:16px; display:block; }
+.empty-state h3{color:var(--text);}
+
+/* Footer */
+footer.site{ background:var(--surface); border-top:1px solid var(--border); padding:56px 0 28px; margin-top:40px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; }
+.footer-grid h5{ font-family:var(--font-display); font-size:.95rem; margin-bottom:14px; }
+.footer-grid ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; font-size:.9rem; color:var(--text-soft);}
+.footer-grid ul a:hover{color:var(--blue);}
+.footer-bottom{ display:flex; justify-content:space-between; align-items:center; margin-top:40px; padding-top:24px; border-top:1px solid var(--border); font-size:.82rem; color:var(--text-soft); flex-wrap:wrap; gap:10px;}
+.social-row{display:flex; gap:10px;}
+
+/* Admin */
+.admin-login{ max-width:420px; margin:60px auto; padding:36px; }
+.admin-dash-tabs{ display:flex; gap:8px; margin-bottom:22px; flex-wrap:wrap; }
+.admin-table{ width:100%; border-collapse:collapse; font-size:.88rem; }
+.admin-table th, .admin-table td{ padding:12px 14px; text-align:left; border-bottom:1px solid var(--border); }
+.admin-table th{ color:var(--text-soft); font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; }
+
+/* 404 */
+.view-404{ text-align:center; padding:100px 20px; }
+.view-404 .code{ font-family:var(--font-display); font-size:6rem; font-weight:800; background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; line-height:1; }
+
+/* emergencia banner */
+.emerg-banner{ background:linear-gradient(90deg,var(--red),var(--orange)); color:#fff; border-radius:var(--radius-lg); padding:30px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+.emerg-banner h3{color:#fff;}
+.emerg-banner .btn{background:#fff;color:var(--red);}
+
+/* adult mode banner */
+.adult-banner{ background:linear-gradient(90deg,var(--blue),var(--green)); color:#fff; border-radius:var(--radius-lg); padding:30px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:28px; }
+.adult-banner h3{color:#fff;}
+.adult-banner p{color:#fff;opacity:.92;margin:0;max-width:520px;}
+.adult-banner .btn{background:#fff;color:var(--blue-600);}
+
+/* perfil */
+.profile-type-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px; }
+.profile-type-card{ border:2px solid var(--border); border-radius:var(--radius); padding:18px; text-align:center; background:var(--surface-2); transition:.18s; }
+.profile-type-card i{ font-size:1.6rem; margin-bottom:8px; display:block; color:var(--text-soft); }
+.profile-type-card.selected{ border-color:var(--blue); background:color-mix(in srgb, var(--blue) 10%, transparent); }
+.profile-type-card.selected i{color:var(--blue);}
+.profile-header{ display:flex; align-items:center; gap:18px; margin-bottom:24px; }
+.profile-header .avatar{width:76px;height:76px;font-size:1.8rem;border-radius:22px;}
+.profile-badge{ display:inline-flex; align-items:center; gap:6px; font-size:.78rem; font-weight:700; padding:4px 12px; border-radius:100px; background:color-mix(in srgb,var(--blue) 15%,transparent); color:var(--blue-600); margin-top:4px; }
+.interest-check{ display:flex; flex-wrap:wrap; gap:10px; }
+.interest-check label{ display:flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid var(--border); border-radius:100px; font-size:.85rem; font-weight:600; cursor:pointer; }
+.interest-check input{accent-color:var(--blue);}
+
+/* empregos */
+.job-card{padding:22px;}
+.job-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.job-badge{ font-size:.72rem; font-weight:700; padding:4px 10px; border-radius:100px; background:color-mix(in srgb,var(--green) 18%,transparent); color:var(--green-600); }
+
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-illustration{order:-1; max-width:280px; margin:0 auto;}
+  .quick-links{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-3, .grid.cols-4{grid-template-columns:repeat(2,1fr);}
+  .map-wrap{grid-template-columns:1fr;}
+  .contact-grid, .guide-hero, .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:720px){
+  .logo .word{display:none;}
+  nav.main-nav{ position:fixed; top:var(--header-h); left:0; right:0; bottom:0; background:var(--bg); flex-direction:column;
+    align-items:stretch; padding:16px; display:none; overflow-y:auto; z-index:800; }
+  nav.main-nav.open{display:flex;}
+  nav.main-nav button{ text-align:left; padding:14px 16px; font-size:1rem; }
+  .menu-toggle{ display:flex; }
+  .grid.cols-2, .grid.cols-3, .grid.cols-4{grid-template-columns:1fr;}
+  .quick-links{grid-template-columns:repeat(2,1fr);}
+  .contact-grid, .guide-hero, .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column; align-items:flex-start;}
+  .filters{position:static;}
+  .map-stage{aspect-ratio:4/5;}
+  .pro-foot{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Pular para o conteúdo</a>
+
+<!-- =========== A11Y BAR =========== -->
+<div class="a11y-bar" role="toolbar" aria-label="Barra de acessibilidade">
+  <div class="container">
+    <button id="fontDec" aria-label="Diminuir fonte"><i class="fa-solid fa-minus"></i> A-</button>
+    <button id="fontInc" aria-label="Aumentar fonte"><i class="fa-solid fa-plus"></i> A+</button>
+    <button id="contrastBtn" aria-label="Alternar alto contraste"><i class="fa-solid fa-circle-half-stroke"></i> Alto contraste</button>
+    <button id="readBtn" aria-label="Ler conteúdo da página em voz alta"><i class="fa-solid fa-volume-high"></i> Leitor de texto</button>
+    <span style="margin-left:auto;color:var(--text-soft)"><i class="fa-solid fa-keyboard"></i> Navegável por teclado · compatível com leitores de tela</span>
+  </div>
+</div>
+
+<!-- =========== HEADER =========== -->
+<header class="site">
+  <div class="container header-inner">
+    <button class="logo" data-nav="home" aria-label="+Inclusão, página inicial" style="background:none;border:none;">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="18" fill="var(--blue)" opacity="0.08"/>
+        <path d="M32 10a8 8 0 0 1 8 8c0 2-1 3-1 5s1.5 3 3.5 3a8 8 0 0 1 0 16c-2 0-3.5 1-3.5 3s1 3 1 5a8 8 0 0 1-16 0c0-2 1-3 1-5s-1.5-3-3.5-3a8 8 0 0 1 0-16c2 0 3.5-1 3.5-3s-1-3-1-5a8 8 0 0 1 8-8z" fill="url(#lg)"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="64" y2="64">
+          <stop offset="0%" stop-color="#3B82F6"/><stop offset="35%" stop-color="#22C55E"/><stop offset="68%" stop-color="#FACC15"/><stop offset="100%" stop-color="#FB923C"/>
+        </linearGradient></defs>
+      </svg>
+      <span class="word">+Inclusão</span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <button data-nav="home" class="active">Início</button>
+      <button data-nav="profissionais">Profissionais</button>
+      <button data-nav="terapias">Terapias</button>
+      <button data-nav="escolas">Escolas</button>
+      <button data-nav="direitos">Direitos</button>
+      <button data-nav="eventos">Eventos</button>
+      <button data-nav="avisos">Avisos</button>
+      <button data-nav="mapa">Mapa</button>
+      <button data-nav="noticias">Notícias</button>
+      <button data-nav="guia">Guia para pais</button>
+      <button data-nav="empregos">Empregos</button>
+      <button data-nav="contato">Contato</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Pesquisar"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button class="icon-btn" id="favBtn" aria-label="Meus favoritos"><i class="fa-solid fa-heart"></i></button>
+      <button class="icon-btn" id="profileBtn" aria-label="Meu perfil"><i class="fa-solid fa-user"></i></button>
+      <button class="icon-btn" id="themeBtn" aria-label="Alternar modo claro/escuro"><i class="fa-solid fa-moon"></i></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- =========== SEARCH OVERLAY =========== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Pesquisar por nome, especialidade, bairro ou serviço..." aria-label="Campo de pesquisa">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- =========================================================
+     HOME
+========================================================= -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div data-aos="fade-up">
+        <span class="eyebrow"><span class="puzzle-bullet"></span>Portal municipal de inclusão</span>
+        <h1>Bem-vindo ao <span>+Inclusão</span></h1>
+        <p class="lead">Encontre profissionais, serviços, direitos, eventos e informações importantes para promover uma cidade mais inclusiva para crianças e adolescentes com deficiência.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-nav="profissionais"><i class="fa-solid fa-user-doctor"></i> Encontrar profissionais</button>
+          <button class="btn btn-outline" data-nav="direitos"><i class="fa-solid fa-scale-balanced"></i> Conheça seus direitos</button>
+          <button class="btn btn-outline" data-nav="eventos"><i class="fa-solid fa-calendar-days"></i> Eventos</button>
+          <button class="btn btn-outline" data-nav="mapa"><i class="fa-solid fa-map-location-dot"></i> Mapa</button>
+        </div>
+      </div>
+      <div class="hero-illustration" data-aos="fade-up" data-aos-delay="100">
+        <div class="puzzle-orbit">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="200" cy="200" r="170" fill="var(--surface-2)"/>
+            <g>
+              <path d="M200 60 a40 40 0 0 1 40 40c0 10-8 16-8 26s10 16 20 16a40 40 0 0 1 0 80c-10 0-20 6-20 16s8 16 8 26a40 40 0 0 1-80 0c0-10 8-16 8-26s-10-16-20-16a40 40 0 0 1 0-80c10 0 20-6 20-16s-8-16-8-26a40 40 0 0 1 40-40z" fill="#3B82F6" opacity="0.92"/>
+            </g>
+            <circle cx="130" cy="150" r="26" fill="#22C55E"/>
+            <circle cx="285" cy="140" r="20" fill="#FACC15"/>
+            <circle cx="290" cy="280" r="24" fill="#FB923C"/>
+            <circle cx="115" cy="275" r="18" fill="#EF4444"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="quick-links">
+        <button class="quick-link" data-nav="profissionais" data-aos="fade-up">
+          <span class="ic" style="background:var(--blue)"><i class="fa-solid fa-user-doctor"></i></span>
+          <span>Profissionais</span>
+        </button>
+        <button class="quick-link" data-nav="direitos" data-aos="fade-up" data-aos-delay="60">
+          <span class="ic" style="background:var(--green)"><i class="fa-solid fa-scale-balanced"></i></span>
+          <span>Direitos</span>
+        </button>
+        <button class="quick-link" data-nav="eventos" data-aos="fade-up" data-aos-delay="120">
+          <span class="ic" style="background:var(--yellow); color:#3a2c00"><i class="fa-solid fa-calendar-days"></i></span>
+          <span>Eventos</span>
+        </button>
+        <button class="quick-link" data-nav="mapa" data-aos="fade-up" data-aos-delay="180">
+          <span class="ic" style="background:var(--orange)"><i class="fa-solid fa-map-location-dot"></i></span>
+          <span>Mapa</span>
+        </button>
+        <button class="quick-link" data-nav="contato" data-aos="fade-up" data-aos-delay="240">
+          <span class="ic" style="background:var(--red)"><i class="fa-solid fa-triangle-exclamation"></i></span>
+          <span>Emergências</span>
+        </button>
+        <button class="quick-link" data-nav="empregos" data-aos="fade-up" data-aos-delay="300">
+          <span class="ic" style="background:var(--green)"><i class="fa-solid fa-briefcase"></i></span>
+          <span>Empregos</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section" id="adultBannerWrap" style="display:none;">
+    <div class="adult-banner" data-aos="fade-up">
+      <div>
+        <h3><i class="fa-solid fa-briefcase"></i> Vagas e oportunidades para você</h3>
+        <p>Vimos que seu perfil é de pessoa adulta com deficiência. Confira vagas de emprego inclusivas, cursos de qualificação profissional e seus direitos trabalhistas em Nova Friburgo.</p>
+      </div>
+      <button class="btn" data-nav="empregos">Ver vagas de emprego</button>
+    </div>
+  </div>
+
+  <div class="container section" style="padding-top:0;">
+    <div class="emerg-banner" data-aos="fade-up">
+      <div>
+        <h3><i class="fa-solid fa-phone-volume"></i> Precisa de ajuda urgente?</h3>
+        <p style="color:#fff;opacity:.9;margin:0;max-width:520px;">SAMU, Conselho Tutelar e Central de Atendimento à Pessoa com Deficiência disponíveis 24h.</p>
+      </div>
+      <a href="tel:192" class="btn">Ligar para o SAMU · 192</a>
+    </div>
+  </div>
+
+  <div class="container section" style="padding-top:0;">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Em destaque</span>
+      <h2>Próximos eventos</h2>
+      <p>Palestras, mutirões e passeios inclusivos organizados pela cidade e parceiros.</p>
+    </div>
+    <div class="grid cols-3" id="homeEvents"></div>
+    <div style="text-align:center;margin-top:28px;">
+      <button class="btn btn-outline" data-nav="eventos">Ver todos os eventos <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div class="container section" style="padding-top:0;">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow" style="color:var(--red)"><span class="puzzle-bullet" style="background:var(--red)"></span>Sensorial</span>
+      <h2>Avisos da semana</h2>
+      <p>Fique de olho em eventos da cidade que podem gerar desconforto sensorial.</p>
+    </div>
+    <div class="grid cols-3" id="homeAvisos"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROFISSIONAIS
+========================================================= -->
+<section class="view" id="view-profissionais">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Catálogo completo</span>
+      <h2>Profissionais</h2>
+      <p>Psicólogos, terapeutas, fonoaudiólogos e outros especialistas prontos para apoiar sua família.</p>
+    </div>
+
+    <div class="filters" data-aos="fade-up">
+      <div class="filters-row">
+        <select id="fCidade"><option value="">Cidade</option></select>
+        <select id="fBairro"><option value="">Bairro</option></select>
+        <select id="fEspecialidade"><option value="">Especialidade</option></select>
+        <select id="fConvenio">
+          <option value="">Convênio / atendimento</option>
+          <option value="sus">Atendimento SUS</option>
+          <option value="particular">Atendimento particular</option>
+          <option value="convenio">Aceita convênio</option>
+        </select>
+        <select id="fAvaliacao">
+          <option value="">Avaliação</option>
+          <option value="4">4+ estrelas</option>
+          <option value="4.5">4.5+ estrelas</option>
+        </select>
+        <input type="text" id="fBusca" placeholder="Buscar por nome...">
+      </div>
+      <div class="filters-chips" id="specialtyChips"></div>
+    </div>
+
+    <p class="results-count" id="proCount"></p>
+    <div class="grid cols-3" id="proGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TERAPIAS
+========================================================= -->
+<section class="view" id="view-terapias">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Entenda cada terapia</span>
+      <h2>Terapias</h2>
+      <p>Para que serve, idade indicada, benefícios e quando procurar cada tipo de atendimento.</p>
+    </div>
+    <div class="grid cols-3" id="terapiasGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ESCOLAS
+========================================================= -->
+<section class="view" id="view-escolas">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Educação inclusiva</span>
+      <h2>Escolas</h2>
+      <p>Veja quais escolas da cidade oferecem mediador escolar, sala de recursos e atendimento especializado.</p>
+    </div>
+    <div class="grid cols-3" id="escolasGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DIREITOS
+========================================================= -->
+<section class="view" id="view-direitos">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Área extremamente importante</span>
+      <h2>Direitos</h2>
+      <p>Entenda de forma simples os principais direitos, benefícios e como solicitá-los.</p>
+    </div>
+    <div class="rights-tabs" id="rightsTabs"></div>
+    <div class="grid cols-2" id="direitosGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     EVENTOS
+========================================================= -->
+<section class="view" id="view-eventos">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Calendário completo</span>
+      <h2>Eventos</h2>
+      <p>Palestras, cursos, capacitações, mutirões e passeios inclusivos da cidade.</p>
+    </div>
+    <div class="grid cols-3" id="eventosGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     AVISOS
+========================================================= -->
+<section class="view" id="view-avisos">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow" style="color:var(--red)"><span class="puzzle-bullet" style="background:var(--red)"></span>Calendário sensorial</span>
+      <h2>Avisos</h2>
+      <p>Eventos da cidade que podem gerar desconforto sensorial, com nível de intensidade e dicas para a família.</p>
+    </div>
+    <div class="legend" data-aos="fade-up">
+      <span><span class="dot" style="background:var(--green)"></span> Baixo impacto</span>
+      <span><span class="dot" style="background:var(--yellow)"></span> Médio impacto</span>
+      <span><span class="dot" style="background:var(--red)"></span> Alto impacto sensorial</span>
+    </div>
+    <div class="grid cols-3" id="avisosGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     MAPA
+========================================================= -->
+<section class="view" id="view-mapa">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Explore a cidade</span>
+      <h2>Mapa</h2>
+      <p>Profissionais, escolas, APAE, hospitais, farmácias, CRAS/CREAS e pontos acessíveis. Clique em um marcador para ver detalhes.</p>
+    </div>
+    <div class="map-wrap" data-aos="fade-up">
+      <div class="map-stage" id="mapStage"></div>
+      <div>
+        <div class="map-legend" id="mapLegend"></div>
+        <div class="map-info" id="mapInfo"></div>
+      </div>
+    </div>
+    <p style="margin-top:16px;color:var(--text-soft);font-size:.85rem;"><i class="fa-solid fa-circle-info"></i> Este mapa ilustrativo funciona offline. Para geolocalização real e rotas, conecte uma chave da Google Maps API (ver README do projeto).</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     NOTÍCIAS
+========================================================= -->
+<section class="view" id="view-noticias">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Fique por dentro</span>
+      <h2>Notícias</h2>
+      <p>Leis novas, eventos, projetos, educação e saúde relacionados à inclusão.</p>
+    </div>
+    <div class="grid cols-3" id="noticiasGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     GUIA PARA PAIS
+========================================================= -->
+<section class="view" id="view-guia">
+  <div class="container section">
+    <div class="guide-hero" data-aos="fade-up">
+      <div>
+        <span class="eyebrow"><span class="puzzle-bullet"></span>Primeiros passos</span>
+        <h2>Guia para pais</h2>
+        <p style="color:var(--text-soft)">Um caminho claro desde os primeiros sinais até a inclusão escolar plena — para você não caminhar sozinho.</p>
+        <button class="btn btn-primary" id="downloadGuideBtn"><i class="fa-solid fa-download"></i> Baixar guia completo</button>
+      </div>
+      <div class="timeline" id="guideTimeline"></div>
+    </div>
+
+    <div class="section-head" style="margin-top:56px;" data-aos="fade-up">
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="card" style="padding:8px 26px;" data-aos="fade-up" id="guideFaq"></div>
+
+    <div class="section-head" style="margin-top:56px;" data-aos="fade-up">
+      <h2>Materiais gratuitos</h2>
+    </div>
+    <div class="grid cols-3" id="guideDownloads"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTATO
+========================================================= -->
+<section class="view" id="view-contato">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Fale com a gente</span>
+      <h2>Contato</h2>
+      <p>Envie sugestões, cadastre um profissional ou evento, informe um erro ou proponha uma parceria.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="card" style="padding:28px;" id="contactForm" data-aos="fade-up">
+        <div class="form-group">
+          <label for="cAssunto">Assunto</label>
+          <select id="cAssunto">
+            <option>Enviar sugestão</option>
+            <option>Cadastrar profissional</option>
+            <option>Cadastrar evento</option>
+            <option>Informar erro</option>
+            <option>Parcerias</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="cNome">Nome</label><input type="text" id="cNome" required></div>
+        <div class="form-group"><label for="cEmail">E-mail</label><input type="email" id="cEmail" required></div>
+        <div class="form-group"><label for="cMsg">Mensagem</label><textarea id="cMsg" required></textarea></div>
+        <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-paper-plane"></i> Enviar mensagem</button>
+      </form>
+      <div class="contact-cards" data-aos="fade-up" data-aos-delay="80">
+        <div class="contact-mini">
+          <span class="ic" style="background:var(--green)"><i class="fa-brands fa-whatsapp"></i></span>
+          <div><b>WhatsApp</b><p style="margin:2px 0 0;color:var(--text-soft);">(21) 99999-0000 — atendimento em horário comercial</p></div>
+        </div>
+        <div class="contact-mini">
+          <span class="ic" style="background:var(--blue)"><i class="fa-solid fa-envelope"></i></span>
+          <div><b>E-mail</b><p style="margin:2px 0 0;color:var(--text-soft);">contato@maisinclusao.org.br</p></div>
+        </div>
+        <div class="contact-mini">
+          <span class="ic" style="background:var(--orange)"><i class="fa-brands fa-instagram"></i></span>
+          <div><b>Instagram</b><p style="margin:2px 0 0;color:var(--text-soft);">@maisinclusao.cidade</p></div>
+        </div>
+        <div class="contact-mini">
+          <span class="ic" style="background:var(--red)"><i class="fa-solid fa-location-dot"></i></span>
+          <div><b>Sede administrativa</b><p style="margin:2px 0 0;color:var(--text-soft);">Rua das Acácias, 120 — Centro</p></div>
+        </div>
+        <div class="contact-mini" style="cursor:pointer;" data-nav="admin">
+          <span class="ic" style="background:var(--text-soft)"><i class="fa-solid fa-lock"></i></span>
+          <div><b>Área administrativa</b><p style="margin:2px 0 0;color:var(--text-soft);">Acesso restrito para gestão do portal</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     ADMIN
+========================================================= -->
+<section class="view" id="view-admin">
+  <div class="container section">
+    <div id="adminLoginBox" class="card admin-login" data-aos="fade-up">
+      <div style="text-align:center;margin-bottom:20px;">
+        <i class="fa-solid fa-lock" style="font-size:2rem;color:var(--blue);"></i>
+        <h2>Área administrativa</h2>
+        <p style="color:var(--text-soft);font-size:.9rem;">Modo de demonstração — qualquer usuário/senha entra.</p>
+      </div>
+      <form id="adminLoginForm">
+        <div class="form-group"><label>Usuário</label><input type="text" required value="admin"></div>
+        <div class="form-group"><label>Senha</label><input type="password" required value="demo"></div>
+        <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      </form>
+    </div>
+
+    <div id="adminDash" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;">
+        <h2 style="margin:0;">Painel administrativo</h2>
+        <button class="btn btn-outline btn-sm" id="adminLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+      </div>
+      <div class="admin-dash-tabs">
+        <button class="chip active" data-admintab="profissionais">Profissionais</button>
+        <button class="chip" data-admintab="eventos">Eventos</button>
+        <button class="chip" data-admintab="avisos">Avisos</button>
+        <button class="chip" data-admintab="noticias">Notícias</button>
+      </div>
+      <div class="card" style="padding:24px;">
+        <div id="adminContent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     404
+========================================================= -->
+<section class="view" id="view-404">
+  <div class="container view-404">
+    <div class="code">404</div>
+    <h2>Essa página saiu para um passeio inclusivo 🧩</h2>
+    <p style="color:var(--text-soft);max-width:420px;margin:0 auto 24px;">Não encontramos o que você procura. Que tal voltar para o início?</p>
+    <button class="btn btn-primary" data-nav="home">Voltar ao início</button>
+  </div>
+</section>
+
+<!-- =========================================================
+     FAVORITOS
+========================================================= -->
+<section class="view" id="view-favoritos">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Sua lista</span>
+      <h2>Favoritos</h2>
+      <p>Profissionais e eventos que você salvou para acessar rapidamente.</p>
+    </div>
+    <div class="grid cols-3" id="favGrid"></div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     EMPREGOS
+========================================================= -->
+<section class="view" id="view-empregos">
+  <div class="container section">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Mercado de trabalho inclusivo</span>
+      <h2>Empregos</h2>
+      <p>Vagas de emprego, estágio e aprendizagem em empresas parceiras de Nova Friburgo, além de cursos de qualificação profissional para jovens e adultos com deficiência.</p>
+    </div>
+
+    <div class="card" style="padding:22px;margin-bottom:28px;border-left:6px solid var(--blue);" data-aos="fade-up">
+      <h3 style="font-size:1rem;"><i class="fa-solid fa-scale-balanced" style="color:var(--blue)"></i> Lei de Cotas (Lei 8.213/91)</h3>
+      <p style="color:var(--text-soft);font-size:.9rem;margin:0;">Empresas com 100 ou mais funcionários são obrigadas a reservar de 2% a 5% das vagas para pessoas com deficiência ou reabilitadas pelo INSS. Conheça seus direitos trabalhistas na aba <a href="#" data-nav="direitos" style="color:var(--blue-600);font-weight:700;">Direitos</a>.</p>
+    </div>
+
+    <div class="filters" data-aos="fade-up">
+      <div class="filters-row">
+        <select id="jArea"><option value="">Área</option></select>
+        <select id="jTipo">
+          <option value="">Tipo de contrato</option>
+          <option value="CLT">CLT</option>
+          <option value="Estágio">Estágio</option>
+          <option value="Aprendiz">Jovem Aprendiz</option>
+          <option value="Freelance">Freelance / Autônomo</option>
+        </select>
+        <select id="jBairro"><option value="">Bairro</option></select>
+        <input type="text" id="jBusca" placeholder="Buscar por cargo ou empresa...">
+      </div>
+    </div>
+    <p class="results-count" id="jobCount"></p>
+    <div class="grid cols-3" id="jobsGrid"></div>
+
+    <div class="section-head" style="margin-top:56px;" data-aos="fade-up">
+      <span class="eyebrow"><span class="puzzle-bullet"></span>Capacitação</span>
+      <h2>Cursos de qualificação profissional</h2>
+      <p>Prepare-se para o mercado de trabalho com cursos gratuitos oferecidos pela cidade e parceiros.</p>
+    </div>
+    <div class="grid cols-3" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PERFIL
+========================================================= -->
+<section class="view" id="view-perfil">
+  <div class="container section">
+    <div id="profileCreateBox" style="max-width:640px;margin:0 auto;">
+      <div class="section-head" style="text-align:center;max-width:none;" data-aos="fade-up">
+        <span class="eyebrow"><span class="puzzle-bullet"></span>Comece por aqui</span>
+        <h2>Crie seu perfil</h2>
+        <p>O +Inclusão atende crianças, adolescentes e também adultos com deficiência em Nova Friburgo. Conte para a gente quem é você para personalizarmos sua experiência.</p>
+      </div>
+      <form class="card" style="padding:28px;" id="profileForm" data-aos="fade-up">
+        <label style="font-weight:700;font-size:.88rem;display:block;margin-bottom:10px;">Eu sou:</label>
+        <div class="profile-type-cards" id="profileTypeCards">
+          <div class="profile-type-card" data-type="Responsável"><i class="fa-solid fa-people-roof"></i><b style="font-size:.85rem;">Pai, mãe ou responsável</b></div>
+          <div class="profile-type-card" data-type="Adolescente"><i class="fa-solid fa-child-reaching"></i><b style="font-size:.85rem;">Adolescente</b></div>
+          <div class="profile-type-card" data-type="Adulto com deficiência"><i class="fa-solid fa-user-check"></i><b style="font-size:.85rem;">Adulto com deficiência</b></div>
+        </div>
+        <div class="form-group"><label for="pNome">Nome</label><input type="text" id="pNome" required></div>
+        <div class="form-group"><label for="pIdade">Faixa etária</label>
+          <select id="pIdade" required>
+            <option value="">Selecione</option>
+            <option>0–5 anos</option><option>6–11 anos</option><option>12–17 anos</option><option>18–29 anos</option><option>30–59 anos</option><option>60+ anos</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="pBairro">Bairro em Nova Friburgo</label><input type="text" id="pBairro" placeholder="Ex: Centro, Cônego, Olaria..." required></div>
+        <div class="form-group">
+          <label>Interesses</label>
+          <div class="interest-check">
+            <label><input type="checkbox" value="Terapias"> Terapias</label>
+            <label><input type="checkbox" value="Escolas"> Escolas</label>
+            <label><input type="checkbox" value="Eventos"> Eventos</label>
+            <label><input type="checkbox" value="Empregos"> Empregos</label>
+            <label><input type="checkbox" value="Cursos"> Cursos</label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-user-plus"></i> Criar perfil</button>
+      </form>
+    </div>
+
+    <div id="profileDash" style="display:none;max-width:760px;margin:0 auto;">
+      <div class="card" style="padding:28px;" data-aos="fade-up">
+        <div class="profile-header">
+          <div class="avatar" id="pAvatar" style="background:var(--blue)"></div>
+          <div>
+            <h2 style="margin-bottom:2px;" id="pDashNome"></h2>
+            <span class="profile-badge" id="pDashTipo"></span>
+          </div>
+        </div>
+        <p style="color:var(--text-soft);font-size:.9rem;" id="pDashInfo"></p>
+        <div id="pDashInterests" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" data-nav="favoritos"><i class="fa-solid fa-heart"></i> Meus favoritos</button>
+          <button class="btn btn-outline btn-sm" id="pEditBtn"><i class="fa-solid fa-pen"></i> Editar perfil</button>
+          <button class="btn btn-ghost btn-sm" id="pLogoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:12px;">
+          <svg viewBox="0 0 64 64" width="36" height="36"><rect width="64" height="64" rx="18" fill="#3B82F6" opacity="0.08"/><path d="M32 10a8 8 0 0 1 8 8c0 2-1 3-1 5s1.5 3 3.5 3a8 8 0 0 1 0 16c-2 0-3.5 1-3.5 3s1 3 1 5a8 8 0 0 1-16 0c0-2 1-3 1-5s-1.5-3-3.5-3a8 8 0 0 1 0-16c2 0 3.5-1 3.5-3s-1-3-1-5a8 8 0 0 1 8-8z" fill="url(#lg2)"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="64" y2="64"><stop offset="0%" stop-color="#3B82F6"/><stop offset="35%" stop-color="#22C55E"/><stop offset="68%" stop-color="#FACC15"/><stop offset="100%" stop-color="#FB923C"/></linearGradient></defs></svg>
+          <span>+Inclusão</span>
+        </div>
+        <p style="color:var(--text-soft);max-width:280px;">Conectando famílias, profissionais e oportunidades em toda a cidade.</p>
+        <div class="social-row">
+          <span class="icon-btn"><i class="fa-brands fa-instagram"></i></span>
+          <span class="icon-btn"><i class="fa-brands fa-whatsapp"></i></span>
+          <span class="icon-btn"><i class="fa-solid fa-envelope"></i></span>
+        </div>
+      </div>
+      <div>
+        <h5>Explorar</h5>
+        <ul>
+          <li><a href="#" data-nav="profissionais">Profissionais</a></li>
+          <li><a href="#" data-nav="terapias">Terapias</a></li>
+          <li><a href="#" data-nav="escolas">Escolas</a></li>
+          <li><a href="#" data-nav="eventos">Eventos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Suporte</h5>
+        <ul>
+          <li><a href="#" data-nav="direitos">Direitos</a></li>
+          <li><a href="#" data-nav="guia">Guia para pais</a></li>
+          <li><a href="#" data-nav="avisos">Avisos sensoriais</a></li>
+          <li><a href="#" data-nav="contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Institucional</h5>
+        <ul>
+          <li><a href="#" data-nav="noticias">Notícias</a></li>
+          <li><a href="#" data-nav="mapa">Mapa da cidade</a></li>
+          <li><a href="#" data-nav="admin">Área administrativa</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 +Inclusão. Portal desenvolvido para promover uma cidade mais acessível.</span>
+      <span>Feito com <i class="fa-solid fa-heart" style="color:var(--red)"></i> para todas as famílias.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.1/aos.js"></script>
+<script>
+/* ============================================================
+   +INCLUSÃO — APP DATA & LOGIC
+   ============================================================ */
+const COLORS = ['#3B82F6','#22C55E','#FACC15','#FB923C','#EF4444'];
+function colorFor(str){ let h=0; for(const c of str) h=c.charCodeAt(0)+((h<<5)-h); return COLORS[Math.abs(h)%COLORS.length]; }
+function initials(name){ return name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+function stars(n){ let f=Math.floor(n), s='<i class="fa-solid fa-star"></i>'.repeat(f); if(n-f>=0.5) s+='<i class="fa-solid fa-star-half-stroke"></i>'; return s; }
+function uid(){ return 'id'+Math.random().toString(36).slice(2,9); }
+
+/* ---------- seed data (persisted + editable via admin) ---------- */
+const SEED_PROFISSIONAIS = [
+ {nome:'Dra. Camila Rocha', especialidade:'Psicóloga', cidade:'Nova Friburgo', bairro:'Centro', descricao:'Atendimento infantil com abordagem cognitivo-comportamental, foco em TEA e TDAH.', telefone:'(21) 3222-1010', whatsapp:'5521999990001', instagram:'camilarocha.psi', endereco:'Rua das Acácias, 120', horario:'Seg a Sex, 8h–18h', sus:false, particular:true, convenio:true, avaliacao:4.8},
+ {nome:'Marcos Teixeira', especialidade:'Terapeuta Ocupacional', cidade:'Nova Friburgo', bairro:'Olaria', descricao:'Integração sensorial e desenvolvimento de habilidades motoras finas para crianças.', telefone:'(21) 3222-1022', whatsapp:'5521999990002', instagram:'marcosto.terapia', endereco:'Av. das Palmeiras, 480', horario:'Ter a Sáb, 9h–17h', sus:true, particular:true, convenio:false, avaliacao:4.6},
+ {nome:'Fga. Bianca Alves', especialidade:'Fonoaudióloga', cidade:'Nova Friburgo', bairro:'Cônego', descricao:'Especialista em linguagem, fala e comunicação alternativa (CAA).', telefone:'(21) 3222-1033', whatsapp:'5521999990003', instagram:'biancaalves.fono', endereco:'Rua Tucumã, 55', horario:'Seg a Sex, 7h30–16h', sus:true, particular:false, convenio:true, avaliacao:4.9},
+ {nome:'Dr. Rafael Nunes', especialidade:'Neuropediatra', cidade:'Nova Friburgo', bairro:'Centro', descricao:'Diagnóstico e acompanhamento de condições neurológicas na infância.', telefone:'(21) 3222-1044', whatsapp:'5521999990004', instagram:'drrafaelnunes', endereco:'Rua das Acácias, 300', horario:'Qua e Sex, 8h–12h', sus:false, particular:true, convenio:true, avaliacao:5.0},
+ {nome:'Juliana Prado', especialidade:'Psicopedagoga', cidade:'Nova Friburgo', bairro:'Cascatinha', descricao:'Apoio à aprendizagem escolar e adaptação curricular.', telefone:'(21) 3222-1055', whatsapp:'5521999990005', instagram:'julianaprado.psp', endereco:'Rua dos Ipês, 210', horario:'Seg a Qui, 13h–19h', sus:false, particular:true, convenio:false, avaliacao:4.5},
+ {nome:'André Lima', especialidade:'Fisioterapeuta', cidade:'Nova Friburgo', bairro:'Olaria', descricao:'Reabilitação motora e estimulação precoce.', telefone:'(21) 3222-1066', whatsapp:'5521999990006', instagram:'andrelima.fisio', endereco:'Av. das Palmeiras, 900', horario:'Seg a Sex, 8h–17h', sus:true, particular:true, convenio:true, avaliacao:4.7},
+ {nome:'Renata Souza', especialidade:'Musicoterapeuta', cidade:'Nova Friburgo', bairro:'Cônego', descricao:'Sessões individuais e em grupo usando música para desenvolvimento emocional.', telefone:'(21) 3222-1077', whatsapp:'5521999990007', instagram:'renatasouza.musico', endereco:'Rua Tucumã, 140', horario:'Ter e Qui, 14h–18h', sus:false, particular:true, convenio:false, avaliacao:4.4},
+ {nome:'Dra. Patrícia Gomes', especialidade:'Psiquiatra Infantil', cidade:'Nova Friburgo', bairro:'Centro', descricao:'Avaliação e manejo medicamentoso quando necessário, sempre com acompanhamento multidisciplinar.', telefone:'(21) 3222-1088', whatsapp:'5521999990008', instagram:'dra.patriciagomes', endereco:'Rua das Acácias, 410', horario:'Seg, Qua e Sex, 9h–13h', sus:false, particular:true, convenio:true, avaliacao:4.9},
+ {nome:'Equoterapia Trilhas', especialidade:'Equoterapia', cidade:'Nova Friburgo', bairro:'Lumiar', descricao:'Sessões terapêuticas com cavalos para desenvolvimento neuromotor e emocional.', telefone:'(21) 3222-1099', whatsapp:'5521999990009', instagram:'trilhas.equoterapia', endereco:'Estrada do Vale, km 4', horario:'Sáb, 8h–12h', sus:false, particular:true, convenio:false, avaliacao:4.8},
+ {nome:'Clínica Integrar', especialidade:'Integração Sensorial', cidade:'Nova Friburgo', bairro:'Cascatinha', descricao:'Equipe multidisciplinar especializada em processamento sensorial.', telefone:'(21) 3222-1100', whatsapp:'5521999990010', instagram:'clinicaintegrar', endereco:'Rua dos Ipês, 88', horario:'Seg a Sex, 8h–18h', sus:true, particular:true, convenio:true, avaliacao:4.6},
+ {nome:'Dra. Helena Farias', especialidade:'Neuropsicóloga', cidade:'Nova Friburgo', bairro:'Centro', descricao:'Avaliação neuropsicológica completa para diagnóstico diferencial.', telefone:'(21) 3222-1111', whatsapp:'5521999990011', instagram:'helenafarias.neuro', endereco:'Rua das Acácias, 55', horario:'Ter a Sex, 9h–17h', sus:false, particular:true, convenio:true, avaliacao:4.9},
+ {nome:'Espaço ABA Cuidar', especialidade:'ABA', cidade:'Nova Friburgo', bairro:'Olaria', descricao:'Intervenção baseada em Análise do Comportamento Aplicada, com plano individualizado.', telefone:'(21) 3222-1122', whatsapp:'5521999990012', instagram:'abacuidar', endereco:'Av. das Palmeiras, 55', horario:'Seg a Sex, 8h–18h', sus:false, particular:true, convenio:true, avaliacao:4.7},
+].map(p=>({...p, id:uid(), fav:false}));
+
+const SEED_TERAPIAS = [
+ {nome:'Terapia Ocupacional', icon:'fa-hands-holding-child', cor:'#3B82F6', paraQue:'Desenvolve autonomia nas atividades do dia a dia, coordenação motora e integração sensorial.', idade:'A partir de 6 meses', beneficios:'Maior independência, regulação sensorial, coordenação fina e ampla.', quando:'Atrasos motores, dificuldades sensoriais ou de autocuidado.'},
+ {nome:'Fonoaudiologia', icon:'fa-comments', cor:'#22C55E', paraQue:'Trabalha fala, linguagem, comunicação e também aspectos de alimentação.', idade:'A partir de 0 anos', beneficios:'Melhora na comunicação verbal e não-verbal, uso de CAA quando necessário.', quando:'Atraso de fala, dificuldades de comunicação ou de deglutição.'},
+ {nome:'Psicologia (ABA/TCC)', icon:'fa-brain', cor:'#FACC15', paraQue:'Apoia o desenvolvimento comportamental, emocional e social da criança.', idade:'A partir de 2 anos', beneficios:'Redução de comportamentos desafiadores, desenvolvimento de habilidades sociais.', quando:'Dificuldades emocionais, comportamentais ou sociais.'},
+ {nome:'Psicopedagogia', icon:'fa-book-open', cor:'#FB923C', paraQue:'Apoia o processo de aprendizagem e adaptação escolar.', idade:'A partir de 3 anos', beneficios:'Melhora do desempenho escolar e da autoestima acadêmica.', quando:'Dificuldades de aprendizagem ou adaptação curricular.'},
+ {nome:'Fisioterapia', icon:'fa-dumbbell', cor:'#EF4444', paraQue:'Trabalha desenvolvimento motor grosso, força, equilíbrio e postura.', idade:'A partir de 0 anos', beneficios:'Ganho de força, mobilidade e equilíbrio.', quando:'Atrasos motores ou alterações de tônus muscular.'},
+ {nome:'Musicoterapia', icon:'fa-music', cor:'#3B82F6', paraQue:'Usa elementos musicais para estimular comunicação, expressão emocional e interação social.', idade:'Qualquer idade', beneficios:'Redução de ansiedade, maior expressão emocional, interação social.', quando:'Dificuldades de comunicação, ansiedade ou isolamento social.'},
+ {nome:'Integração Sensorial', icon:'fa-hand-sparkles', cor:'#22C55E', paraQue:'Ajuda o cérebro a organizar e responder melhor às informações sensoriais.', idade:'A partir de 1 ano', beneficios:'Melhor regulação sensorial e emocional.', quando:'Hipersensibilidade ou busca sensorial excessiva.'},
+ {nome:'Equoterapia', icon:'fa-horse', cor:'#FACC15', paraQue:'Utiliza o cavalo como recurso terapêutico para desenvolvimento neuromotor e emocional.', idade:'A partir de 3 anos', beneficios:'Melhora do equilíbrio, tônus muscular e autoconfiança.', quando:'Atrasos motores, baixa autoestima ou dificuldades de vínculo.'},
+].map(t=>({...t, id:uid(), faq:[
+  {q:'Preciso de encaminhamento médico?', r:'Recomendado, mas muitos serviços aceitam avaliação inicial sem encaminhamento formal.'},
+  {q:'Quantas sessões por semana são indicadas?', r:'Varia por caso; a equipe terapêutica define a frequência ideal após avaliação.'},
+]}));
+
+const SEED_ESCOLAS = [
+ {nome:'EM Professora Alice Martins', bairro:'Centro', mediador:true, sala:true, acessibilidade:true, atendimento:true, contato:'(21) 3233-0101'},
+ {nome:'EM João de Barro', bairro:'Cônego', mediador:true, sala:false, acessibilidade:true, atendimento:true, contato:'(21) 3233-0102'},
+ {nome:'Colégio Girassol', bairro:'Olaria', mediador:false, sala:true, acessibilidade:true, atendimento:false, contato:'(21) 3233-0103'},
+ {nome:'EM Monte Azul', bairro:'Cascatinha', mediador:true, sala:true, acessibilidade:false, atendimento:true, contato:'(21) 3233-0104'},
+ {nome:'Escola Caminho Novo', bairro:'Centro', mediador:false, sala:false, acessibilidade:true, atendimento:false, contato:'(21) 3233-0105'},
+ {nome:'EM Raízes do Vale', bairro:'Lumiar', mediador:true, sala:true, acessibilidade:true, atendimento:true, contato:'(21) 3233-0106'},
+].map(e=>({...e, id:uid()}));
+
+const DIREITOS = {
+ 'Educação':[
+  {titulo:'Direito à matrícula', desc:'Toda criança com deficiência tem direito garantido à matrícula em escola regular, sem recusa.', passos:['Procure a escola mais próxima','Apresente laudo (se houver) ou relatório','Formalize a matrícula na secretaria'], docs:['RG/CPF do responsável','Comprovante de residência','Laudo médico (se disponível)']},
+  {titulo:'Direito ao mediador escolar', desc:'Alunos que necessitam de apoio individualizado podem solicitar mediador/cuidador escolar.', passos:['Solicite avaliação pedagógica','Peça relatório da equipe multidisciplinar','Protocole pedido na Secretaria de Educação'], docs:['Relatório multidisciplinar','Requerimento formal']},
+ ],
+ 'Saúde':[
+  {titulo:'Atendimento especializado (SUS)', desc:'Acesso a consultas, terapias e exames especializados pela rede pública de saúde.', passos:['Procure a UBS de referência','Solicite encaminhamento','Aguarde agendamento na rede especializada'], docs:['Cartão SUS','Documento de identidade']},
+  {titulo:'Medicamentos de uso contínuo', desc:'Fornecimento gratuito de medicamentos prescritos por meio da farmácia municipal.', passos:['Leve a receita médica atualizada','Cadastre-se na farmácia municipal'], docs:['Receita médica','Cartão SUS']},
+ ],
+ 'Transporte':[
+  {titulo:'Passe Livre', desc:'Isenção de tarifa em transporte público municipal para pessoas com deficiência.', passos:['Solicite o cartão na Secretaria de Assistência Social','Apresente laudo médico'], docs:['Laudo médico','Foto 3x4','Comprovante de residência']},
+ ],
+ 'Assistência Social':[
+  {titulo:'CIPTEA', desc:'Carteira de Identificação da Pessoa com Transtorno do Espectro Autista, garante prioridade em atendimentos.', passos:['Preencha formulário no CRAS','Anexe laudo médico com CID'], docs:['Laudo com CID','Foto 3x4','Documento de identidade']},
+  {titulo:'Prioridade em filas', desc:'Pessoas com deficiência e seus acompanhantes têm prioridade em atendimentos públicos e privados.', passos:['Apresente a CIPTEA ou laudo no local de atendimento'], docs:['CIPTEA ou laudo médico']},
+ ],
+ 'Benefícios':[
+  {titulo:'BPC/LOAS', desc:'Benefício de prestação continuada para famílias de baixa renda com pessoa com deficiência.', passos:['Agende atendimento no INSS','Reúna documentação socioeconômica e laudo médico','Realize a perícia'], docs:['CPF e RG','Comprovante de renda familiar','Laudo médico detalhado']},
+  {titulo:'Carteira da Pessoa com TEA', desc:'Documento nacional de identificação de pessoas com Transtorno do Espectro Autista.', passos:['Solicite na Secretaria de Saúde ou Assistência Social','Anexe laudo com CID F84'], docs:['Laudo com CID F84','Foto 3x4']},
+ ],
+};
+
+const SEED_EVENTOS = [
+ {titulo:'Roda de conversa: primeiros sinais do TEA', cat:'Palestra', data:'2026-07-22', hora:'14h', local:'Centro Cultural Nova Friburgo', desc:'Palestra gratuita com neuropediatra sobre identificação precoce.', cor:'#3B82F6'},
+ {titulo:'Mutirão de avaliação multidisciplinar', cat:'Mutirão', data:'2026-07-27', hora:'8h', local:'UBS Central', desc:'Avaliações gratuitas com fono, TO e psicologia.', cor:'#22C55E'},
+ {titulo:'Passeio inclusivo ao parque', cat:'Passeio', data:'2026-08-03', hora:'9h', local:'Parque Municipal', desc:'Passeio com estrutura sensorial adaptada para famílias.', cor:'#FACC15'},
+ {titulo:'Capacitação para professores', cat:'Capacitação', data:'2026-08-10', hora:'13h', local:'Secretaria de Educação', desc:'Formação sobre práticas inclusivas em sala de aula.', cor:'#FB923C'},
+ {titulo:'Caminhada Azul — Semana do Autismo', cat:'Caminhada', data:'2026-08-15', hora:'9h', local:'Praça Central', desc:'Caminhada de conscientização com atividades para toda família.', cor:'#3B82F6'},
+ {titulo:'Congresso Municipal de Inclusão', cat:'Congresso', data:'2026-09-05', hora:'8h30', local:'Auditório Municipal', desc:'Encontro com profissionais, famílias e gestores públicos.', cor:'#EF4444'},
+].map(e=>({...e, id:uid(), fav:false}));
+
+const SEED_AVISOS = [
+ {titulo:'Shows de Carnaval na Praça Central', nivel:'alto', data:'2026-07-18', hora:'20h–2h', local:'Praça Central', intensidade:'Som alto e fogos de artifício', sugestao:'Leve protetores auriculares e evite o local no horário de pico.'},
+ {titulo:'Obras na Av. das Palmeiras', nivel:'medio', data:'2026-07-19 a 2026-07-25', hora:'8h–18h', local:'Av. das Palmeiras', intensidade:'Ruído de máquinas e trânsito intenso', sugestao:'Prefira rotas alternativas nesse período.'},
+ {titulo:'Jogo do time local no estádio', nivel:'medio', data:'2026-07-26', hora:'16h', local:'Estádio Municipal', intensidade:'Aglomeração e torcida sonora', sugestao:'Considere horários de chegada fora do fluxo principal.'},
+ {titulo:'Feira de artesanato', nivel:'baixo', data:'2026-07-20', hora:'9h–17h', local:'Praça Central', intensidade:'Movimento moderado de pessoas', sugestao:'Bom passeio em família, ambiente tranquilo.'},
+ {titulo:'Desfile cívico', nivel:'alto', data:'2026-09-07', hora:'9h', local:'Av. Central', intensidade:'Bandas, sirenes e grande público', sugestao:'Assista de um ponto mais afastado ou acompanhe pela transmissão online.'},
+ {titulo:'Sessão de cinema ao ar livre', nivel:'baixo', data:'2026-07-24', hora:'19h', local:'Parque Municipal', intensidade:'Som ambiente controlado', sugestao:'Ótima opção de lazer sensorialmente tranquila.'},
+].map(a=>({...a, id:uid()}));
+
+const SEED_NOTICIAS = [
+ {titulo:'Nova lei municipal amplia vagas de atendimento especializado', cat:'Legislação', data:'2026-07-08', resumo:'Câmara aprova ampliação de 40% nas vagas de terapias pela rede pública.'},
+ {titulo:'Secretaria de Educação forma mais 60 mediadores escolares', cat:'Educação', data:'2026-07-05', resumo:'Turma de capacitação prepara profissionais para o segundo semestre.'},
+ {titulo:'CIPTEA passa a ser emitida em até 10 dias úteis', cat:'Direitos', data:'2026-06-30', resumo:'Novo sistema digital reduz tempo de espera para emissão da carteira.'},
+ {titulo:'Parque Municipal ganha área sensorial adaptada', cat:'Projetos', data:'2026-06-22', resumo:'Novo espaço conta com equipamentos de integração sensorial ao ar livre.'},
+ {titulo:'UBS Central amplia horário de atendimento especializado', cat:'Saúde', data:'2026-06-15', resumo:'Unidade passa a atender também aos sábados pela manhã.'},
+ {titulo:'Prefeitura lança aplicativo +Inclusão', cat:'Projetos', data:'2026-06-01', resumo:'Portal reúne profissionais, direitos, eventos e informações da cidade em um só lugar.'},
+].map(n=>({...n, id:uid()}));
+
+const SEED_EMPREGOS = [
+ {cargo:'Assistente Administrativo', empresa:'Supermercado Boa Vista', area:'Administrativo', tipo:'CLT', bairro:'Centro', desc:'Vaga afirmativa para pessoas com deficiência, rotina de atendimento e organização de documentos.', pcd:true, contato:'vagas@boavista.com.br'},
+ {cargo:'Auxiliar de Estoque', empresa:'Distribuidora Serrana', area:'Logística', tipo:'CLT', bairro:'Olaria', desc:'Organização de estoque e apoio ao setor de expedição, ambiente acessível.', pcd:true, contato:'rh@distribuidoraserrana.com.br'},
+ {cargo:'Estagiário de Tecnologia', empresa:'TechNF Soluções', area:'Tecnologia', tipo:'Estágio', bairro:'Cônego', desc:'Estágio em suporte técnico e desenvolvimento web, com mentoria dedicada.', pcd:true, contato:'estagios@technf.com.br'},
+ {cargo:'Jovem Aprendiz — Atendimento', empresa:'Shopping Nova Friburgo', area:'Atendimento', tipo:'Aprendiz', bairro:'Centro', desc:'Programa de aprendizagem com carga horária reduzida e capacitação inclusa.', pcd:true, contato:'aprendiz@shoppingnf.com.br'},
+ {cargo:'Artesão(ã) — trabalho autônomo', empresa:'Feira Solidária de Nova Friburgo', area:'Artesanato', tipo:'Freelance', bairro:'Cascatinha', desc:'Venda de artesanato produzido por pessoas com deficiência em feiras da cidade.', pcd:true, contato:'feirasolidaria@novafriburgo.rj.gov.br'},
+ {cargo:'Recepcionista', empresa:'Clínica Vida Plena', area:'Saúde', tipo:'CLT', bairro:'Centro', desc:'Recepção e agendamento de consultas em clínica multidisciplinar.', pcd:true, contato:'contato@vidaplena.com.br'},
+ {cargo:'Auxiliar de Produção', empresa:'Confecções Serra Bela', area:'Indústria têxtil', tipo:'CLT', bairro:'Lumiar', desc:'Vaga em linha de produção com adaptação de posto de trabalho conforme necessidade.', pcd:true, contato:'rh@serrabela.com.br'},
+ {cargo:'Redator(a) freelancer', empresa:'Agência Conecta', area:'Comunicação', tipo:'Freelance', bairro:'Cônego', desc:'Produção de conteúdo remoto, horários flexíveis.', pcd:true, contato:'talentos@agenciaconecta.com.br'},
+].map(j=>({...j, id:uid(), data:'2026-07-10'}));
+
+const SEED_CURSOS = [
+ {nome:'Informática básica inclusiva', local:'CRAS Centro', carga:'40h', desc:'Word, Excel e uso de internet, com material adaptado.'},
+ {nome:'Introdução à programação', local:'TechNF Soluções', carga:'60h', desc:'Lógica de programação e primeiros passos em programação web.'},
+ {nome:'Empreendedorismo e artesanato', local:'Secretaria de Assistência Social', carga:'30h', desc:'Como transformar uma habilidade manual em fonte de renda.'},
+];
+
+const MAP_POINTS = [
+ {tipo:'Profissionais', cor:'#3B82F6', icon:'fa-user-doctor', nome:'Consultórios — Centro', x:32, y:38, info:'Diversos profissionais atendem na região central.'},
+ {tipo:'Escolas', cor:'#22C55E', icon:'fa-school', nome:'EM Professora Alice Martins', x:58, y:22, info:'Possui mediador escolar e sala de recursos.'},
+ {tipo:'APAE', cor:'#FACC15', icon:'fa-house-medical-flag', nome:'APAE Nova Friburgo', x:70, y:55, info:'Atendimento terapêutico e educacional especializado.'},
+ {tipo:'Hospitais', cor:'#EF4444', icon:'fa-hospital', nome:'Hospital Municipal', x:20, y:65, info:'Pronto atendimento 24h.'},
+ {tipo:'Farmácias', cor:'#FB923C', icon:'fa-prescription-bottle-medical', nome:'Farmácia Municipal', x:45, y:70, info:'Distribuição gratuita de medicamentos de uso contínuo.'},
+ {tipo:'CRAS/CREAS', cor:'#3B82F6', icon:'fa-people-roof', nome:'CRAS Cascatinha', x:80, y:30, info:'Assistência social e emissão da CIPTEA.'},
+ {tipo:'Secretarias', cor:'#22C55E', icon:'fa-landmark', nome:'Secretaria de Educação', x:15, y:20, info:'Atendimento sobre matrícula e mediadores escolares.'},
+ {tipo:'Parques acessíveis', cor:'#FACC15', icon:'fa-tree', nome:'Parque Municipal', x:60, y:80, info:'Área sensorial adaptada e playground inclusivo.'},
+ {tipo:'Banheiros acessíveis', cor:'#FB923C', icon:'fa-restroom', nome:'Praça Central', x:38, y:52, info:'Banheiro adaptado disponível ao público.'},
+ {tipo:'Estacionamento PCD', cor:'#EF4444', icon:'fa-square-parking', nome:'Estacionamento — Shopping Serra', x:85, y:68, info:'6 vagas reservadas próximas à entrada principal.'},
+];
+
+/* ---------- persisted state (localStorage) ---------- */
+const STORE_KEY='inclusao_state_v1';
+function loadState(){
+  try{ const raw=localStorage.getItem(STORE_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return { profissionais:SEED_PROFISSIONAIS, eventos:SEED_EVENTOS, avisos:SEED_AVISOS, noticias:SEED_NOTICIAS, empregos:SEED_EMPREGOS, favoritos:[], theme:'light', fontScale:1, contrast:false, perfil:null };
+}
+let state = loadState();
+if(!state.profissionais) state.profissionais = SEED_PROFISSIONAIS;
+if(!state.eventos) state.eventos = SEED_EVENTOS;
+if(!state.avisos) state.avisos = SEED_AVISOS;
+if(!state.noticias) state.noticias = SEED_NOTICIAS;
+if(!state.empregos) state.empregos = SEED_EMPREGOS;
+if(!state.favoritos) state.favoritos = [];
+if(state.perfil===undefined) state.perfil = null;
+function isAdultProfile(){ return !!(state.perfil && state.perfil.tipo === 'Adulto com deficiência'); }
+function saveState(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+/* ---------- toast ---------- */
+function toast(msg, icon='fa-solid fa-circle-check'){
+  const t=document.getElementById('toast');
+  t.innerHTML = `<i class="${icon}"></i> ${msg}`;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+const VALID_VIEWS = ['home','profissionais','terapias','escolas','direitos','eventos','avisos','mapa','noticias','guia','empregos','contato','admin','favoritos','perfil'];
+function navigate(view, opts={}){
+  if(!VALID_VIEWS.includes(view)) view='404';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const target = document.getElementById('view-'+view);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(b=>{
+    if(b.tagName==='BUTTON' && b.closest('nav.main-nav')) b.classList.toggle('active', b.dataset.nav===view);
+  });
+  if(location.hash.slice(1)!==view) location.hash=view;
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('mainNav').classList.remove('open');
+  renderView(view);
+  setTimeout(()=>AOS.refreshHard(),60);
+}
+function renderView(view){
+  if(view==='home'){ renderHomeEvents(); renderHomeAvisos(); updateAdultBanner(); }
+  if(view==='profissionais'){ renderProFilters(); renderPro(); }
+  if(view==='terapias') renderTerapias();
+  if(view==='escolas') renderEscolas();
+  if(view==='direitos') renderDireitos();
+  if(view==='eventos') renderEventos();
+  if(view==='avisos') renderAvisos();
+  if(view==='mapa') renderMapa();
+  if(view==='noticias') renderNoticias();
+  if(view==='guia') renderGuia();
+  if(view==='favoritos') renderFavoritos();
+  if(view==='empregos') renderEmpregos();
+  if(view==='perfil') renderPerfil();
+}
+window.addEventListener('hashchange', ()=>navigate(location.hash.slice(1)||'home'));
+document.addEventListener('click', e=>{
+  const navBtn = e.target.closest('[data-nav]');
+  if(navBtn){ e.preventDefault(); navigate(navBtn.dataset.nav); }
+});
+
+/* ============================================================
+   RENDER: HOME
+   ============================================================ */
+function eventDateBadge(dateStr){
+  const d=new Date(dateStr+'T00:00:00');
+  const meses=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  return `<span class="d">${d.getDate()}</span><span class="m">${meses[d.getMonth()]}</span>`;
+}
+function renderHomeEvents(){
+  const wrap=document.getElementById('homeEvents');
+  wrap.innerHTML = state.eventos.slice(0,3).map(ev=>eventCard(ev)).join('');
+}
+function renderHomeAvisos(){
+  const wrap=document.getElementById('homeAvisos');
+  wrap.innerHTML = state.avisos.slice(0,3).map(a=>avisoCard(a)).join('');
+}
+
+/* ============================================================
+   RENDER: PROFISSIONAIS
+   ============================================================ */
+function proCard(p){
+  const c=colorFor(p.nome);
+  return `<div class="card pro-card" data-aos="fade-up">
+    <div class="pro-top">
+      <div class="avatar" style="background:${c}">${initials(p.nome)}</div>
+      <div>
+        <div class="pro-name">${p.nome}</div>
+        <div class="pro-spec">${p.especialidade}</div>
+        <div class="stars">${stars(p.avaliacao)} <span style="color:var(--text-soft);font-weight:600;">${p.avaliacao.toFixed(1)}</span></div>
+      </div>
+      <button class="fav-btn ${state.favoritos.includes(p.id)?'active':''}" data-favtoggle="${p.id}" aria-label="Favoritar"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="pro-body">
+      <p class="pro-desc">${p.descricao}</p>
+      <ul class="pro-meta">
+        <li><i class="fa-solid fa-location-dot"></i> ${p.endereco} · ${p.bairro}</li>
+        <li><i class="fa-solid fa-clock"></i> ${p.horario}</li>
+        <li><i class="fa-solid fa-phone"></i> ${p.telefone}</li>
+      </ul>
+      <div class="pro-tags">
+        ${p.sus?'<span class="tag sus">SUS</span>':''}
+        ${p.particular?'<span class="tag part">Particular</span>':''}
+        ${p.convenio?'<span class="tag conv">Convênio</span>':''}
+      </div>
+    </div>
+    <div class="pro-foot">
+      <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.endereco+' '+p.bairro+' '+p.cidade)}"><i class="fa-solid fa-diamond-turn-right"></i> Como chegar</a>
+      <a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="https://wa.me/${p.whatsapp}?text=${encodeURIComponent('Olá '+p.nome+', encontrei seu contato no +Inclusão.')}"><i class="fa-brands fa-whatsapp"></i> Contato</a>
+    </div>
+  </div>`;
+}
+function populateSelectOnce(sel, values){
+  values.forEach(v=>{ if(![...sel.options].some(o=>o.value===v)) sel.insertAdjacentHTML('beforeend', `<option value="${v}">${v}</option>`); });
+}
+let specialtyFilter = '';
+function renderProFilters(){
+  const cidades=[...new Set(state.profissionais.map(p=>p.cidade))];
+  const bairros=[...new Set(state.profissionais.map(p=>p.bairro))];
+  const specs=[...new Set(state.profissionais.map(p=>p.especialidade))];
+  populateSelectOnce(document.getElementById('fCidade'), cidades);
+  populateSelectOnce(document.getElementById('fBairro'), bairros);
+  populateSelectOnce(document.getElementById('fEspecialidade'), specs);
+  const chipsWrap=document.getElementById('specialtyChips');
+  if(!chipsWrap.dataset.built){
+    chipsWrap.innerHTML = specs.map(s=>`<button class="chip" data-spec="${s}">${s}</button>`).join('');
+    chipsWrap.dataset.built='1';
+    chipsWrap.addEventListener('click', e=>{
+      const chip=e.target.closest('[data-spec]'); if(!chip) return;
+      const isActive = chip.classList.contains('active');
+      chipsWrap.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      specialtyFilter = isActive ? '' : chip.dataset.spec;
+      if(!isActive) chip.classList.add('active');
+      document.getElementById('fEspecialidade').value='';
+      renderPro();
+    });
+  }
+}
+function renderPro(){
+  const cidade=document.getElementById('fCidade').value;
+  const bairro=document.getElementById('fBairro').value;
+  const esp=document.getElementById('fEspecialidade').value || specialtyFilter;
+  const convenio=document.getElementById('fConvenio').value;
+  const avaliacao=parseFloat(document.getElementById('fAvaliacao').value)||0;
+  const busca=document.getElementById('fBusca').value.toLowerCase();
+  let list = state.profissionais.filter(p=>{
+    if(cidade && p.cidade!==cidade) return false;
+    if(bairro && p.bairro!==bairro) return false;
+    if(esp && p.especialidade!==esp) return false;
+    if(convenio==='sus' && !p.sus) return false;
+    if(convenio==='particular' && !p.particular) return false;
+    if(convenio==='convenio' && !p.convenio) return false;
+    if(p.avaliacao < avaliacao) return false;
+    if(busca && !p.nome.toLowerCase().includes(busca) && !p.especialidade.toLowerCase().includes(busca)) return false;
+    return true;
+  });
+  document.getElementById('proCount').textContent = `${list.length} profissional(is) encontrado(s)`;
+  const grid=document.getElementById('proGrid');
+  grid.innerHTML = list.length ? list.map(proCard).join('') : emptyState('Nenhum profissional encontrado', 'Tente ajustar os filtros de busca.');
+}
+['fCidade','fBairro','fEspecialidade','fConvenio','fAvaliacao'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', renderPro);
+});
+document.getElementById('fBusca').addEventListener('input', renderPro);
+
+document.addEventListener('click', e=>{
+  const favBtn = e.target.closest('[data-favtoggle]');
+  if(favBtn){
+    const id=favBtn.dataset.favtoggle;
+    const idx=state.favoritos.indexOf(id);
+    if(idx>-1){ state.favoritos.splice(idx,1); toast('Removido dos favoritos','fa-solid fa-heart-crack'); }
+    else { state.favoritos.push(id); toast('Adicionado aos favoritos'); }
+    saveState();
+    favBtn.classList.toggle('active');
+    if(document.getElementById('view-favoritos').classList.contains('active')) renderFavoritos();
+  }
+});
+
+function emptyState(title, sub, icon='fa-solid fa-inbox'){
+  return `<div class="empty-state" style="grid-column:1/-1;"><i class="${icon}"></i><h3>${title}</h3><p>${sub}</p></div>`;
+}
+
+/* ============================================================
+   RENDER: TERAPIAS
+   ============================================================ */
+function renderTerapias(){
+  document.getElementById('terapiasGrid').innerHTML = SEED_TERAPIAS.map(t=>`
+    <div class="card terapia-card" data-aos="fade-up">
+      <span class="ic" style="background:${t.cor}"><i class="fa-solid ${t.icon}"></i></span>
+      <h3>${t.nome}</h3>
+      <p style="color:var(--text-soft);font-size:.9rem;">${t.paraQue}</p>
+      <div class="terapia-meta">
+        <span><b>Idade indicada:</b> ${t.idade}</span>
+      </div>
+      <p style="font-size:.88rem;"><b>Benefícios:</b> ${t.beneficios}</p>
+      <p style="font-size:.88rem;"><b>Quando procurar:</b> ${t.quando}</p>
+      ${t.faq.map(f=>`<details class="faq"><summary>${f.q}</summary><p>${f.r}</p></details>`).join('')}
+    </div>`).join('');
+}
+
+/* ============================================================
+   RENDER: ESCOLAS
+   ============================================================ */
+function renderEscolas(){
+  document.getElementById('escolasGrid').innerHTML = SEED_ESCOLAS.map(s=>`
+    <div class="card school-card" data-aos="fade-up">
+      <h3>${s.nome}</h3>
+      <p style="color:var(--text-soft);font-size:.88rem;"><i class="fa-solid fa-location-dot"></i> ${s.bairro}</p>
+      <div class="school-feats">
+        <span class="feat ${s.mediador?'yes':'no'}"><i class="fa-solid fa-${s.mediador?'circle-check':'circle-xmark'}"></i> Mediador</span>
+        <span class="feat ${s.sala?'yes':'no'}"><i class="fa-solid fa-${s.sala?'circle-check':'circle-xmark'}"></i> Sala de recursos</span>
+        <span class="feat ${s.acessibilidade?'yes':'no'}"><i class="fa-solid fa-${s.acessibilidade?'circle-check':'circle-xmark'}"></i> Acessibilidade</span>
+        <span class="feat ${s.atendimento?'yes':'no'}"><i class="fa-solid fa-${s.atendimento?'circle-check':'circle-xmark'}"></i> Atend. especializado</span>
+      </div>
+      <a class="btn btn-outline btn-sm btn-block" href="tel:${s.contato.replace(/\\D/g,'')}"><i class="fa-solid fa-phone"></i> ${s.contato}</a>
+    </div>`).join('');
+}
+
+/* ============================================================
+   RENDER: DIREITOS
+   ============================================================ */
+let direitosCat = 'Educação';
+function renderDireitos(){
+  const cats=Object.keys(DIREITOS);
+  document.getElementById('rightsTabs').innerHTML = cats.map(c=>`<button class="chip ${c===direitosCat?'active':''}" data-rcat="${c}">${c}</button>`).join('');
+  document.getElementById('direitosGrid').innerHTML = DIREITOS[direitosCat].map(r=>`
+    <div class="card right-card" data-aos="fade-up">
+      <h3><i class="fa-solid fa-circle-check" style="color:var(--green)"></i> ${r.titulo}</h3>
+      <p style="color:var(--text-soft);font-size:.9rem;">${r.desc}</p>
+      <b style="font-size:.85rem;">Como solicitar:</b>
+      <ol class="steps">${r.passos.map(p=>`<li>${p}</li>`).join('')}</ol>
+      <b style="font-size:.85rem;">Documentos necessários:</b>
+      <div class="doc-links">${r.docs.map(d=>`<span class="chip"><i class="fa-solid fa-file-lines"></i> ${d}</span>`).join('')}</div>
+    </div>`).join('');
+}
+document.getElementById('rightsTabs').addEventListener('click', e=>{
+  const b=e.target.closest('[data-rcat]'); if(!b) return;
+  direitosCat=b.dataset.rcat; renderDireitos();
+});
+
+/* ============================================================
+   RENDER: EVENTOS
+   ============================================================ */
+function eventCard(ev){
+  return `<div class="card event-card" data-aos="fade-up">
+    <div class="event-banner" style="background:${ev.cor}">
+      <div class="date-badge">${eventDateBadge(ev.data)}</div>
+      <i class="fa-solid fa-calendar-star" style="font-size:2rem;opacity:.4;"></i>
+    </div>
+    <div class="event-body">
+      <span class="event-tag">${ev.cat}</span>
+      <h3 style="font-size:1.05rem;">${ev.titulo}</h3>
+      <div class="event-meta"><i class="fa-solid fa-clock"></i> ${ev.hora} · <i class="fa-solid fa-location-dot"></i> ${ev.local}</div>
+      <p style="font-size:.88rem;color:var(--text-soft);">${ev.desc}</p>
+    </div>
+    <div class="event-foot">
+      <button class="btn btn-outline btn-sm" data-icsevent="${ev.id}"><i class="fa-solid fa-calendar-plus"></i> Adicionar</button>
+      <button class="btn btn-ghost btn-sm" data-shareevent="${ev.id}"><i class="fa-solid fa-share-nodes"></i> Compartilhar</button>
+      <button class="fav-btn ${state.favoritos.includes(ev.id)?'active':''}" data-favtoggle="${ev.id}" aria-label="Favoritar evento"><i class="fa-solid fa-heart"></i></button>
+    </div>
+  </div>`;
+}
+function renderEventos(){
+  document.getElementById('eventosGrid').innerHTML = state.eventos.map(eventCard).join('');
+}
+document.addEventListener('click', e=>{
+  const icsBtn=e.target.closest('[data-icsevent]');
+  if(icsBtn){
+    const ev = state.eventos.find(x=>x.id===icsBtn.dataset.icsevent);
+    if(ev) downloadICS(ev);
+  }
+  const shareBtn=e.target.closest('[data-shareevent]');
+  if(shareBtn){
+    const ev = state.eventos.find(x=>x.id===shareBtn.dataset.shareevent);
+    if(ev) shareItem(ev.titulo, `${ev.titulo} — ${ev.local} em ${ev.data}`);
+  }
+});
+function downloadICS(ev){
+  const dt = ev.data.replace(/-/g,'');
+  const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${ev.titulo}\nLOCATION:${ev.local}\nDESCRIPTION:${ev.desc}\nDTSTART;VALUE=DATE:${dt}\nDTEND;VALUE=DATE:${dt}\nEND:VEVENT\nEND:VCALENDAR`;
+  const blob=new Blob([ics],{type:'text/calendar'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${ev.titulo}.ics`; a.click();
+  toast('Evento adicionado ao calendário');
+}
+function shareItem(title, text){
+  if(navigator.share){ navigator.share({title, text}).catch(()=>{}); }
+  else { navigator.clipboard.writeText(text); toast('Link copiado para compartilhar'); }
+}
+
+/* ============================================================
+   RENDER: AVISOS
+   ============================================================ */
+function avisoCard(a){
+  const labels={baixo:'Baixo impacto', medio:'Médio impacto', alto:'Alto impacto sensorial'};
+  const icons={baixo:'🟢', medio:'🟡', alto:'🔴'};
+  return `<div class="card aviso-card ${a.nivel}" data-aos="fade-up">
+    <span class="aviso-level ${a.nivel}">${icons[a.nivel]} ${labels[a.nivel]}</span>
+    <h3 style="font-size:1.02rem;">${a.titulo}</h3>
+    <div class="event-meta"><i class="fa-solid fa-calendar"></i> ${a.data} · <i class="fa-solid fa-clock"></i> ${a.hora}</div>
+    <div class="event-meta"><i class="fa-solid fa-location-dot"></i> ${a.local}</div>
+    <p style="font-size:.86rem;color:var(--text-soft);"><b>Intensidade:</b> ${a.intensidade}</p>
+    <p style="font-size:.86rem;"><i class="fa-solid fa-lightbulb" style="color:var(--yellow)"></i> ${a.sugestao}</p>
+  </div>`;
+}
+function renderAvisos(){
+  document.getElementById('avisosGrid').innerHTML = state.avisos.map(avisoCard).join('');
+}
+
+/* ============================================================
+   RENDER: MAPA
+   ============================================================ */
+function renderMapa(){
+  const stage=document.getElementById('mapStage');
+  stage.innerHTML = MAP_POINTS.map((p,i)=>`
+    <button class="map-pin" style="left:${p.x}%; top:${p.y}%; background:${p.cor}" data-mappin="${i}" aria-label="${p.nome}">
+      <i class="fa-solid ${p.icon}"></i>
+    </button>`).join('');
+  const types=[...new Set(MAP_POINTS.map(p=>p.tipo))];
+  document.getElementById('mapLegend').innerHTML = types.map(t=>{
+    const c = MAP_POINTS.find(p=>p.tipo===t).cor;
+    return `<div class="item" data-maptype="${t}"><span class="sw" style="background:${c}"></span> ${t}</div>`;
+  }).join('');
+  document.getElementById('mapInfo').classList.remove('show');
+}
+document.addEventListener('click', e=>{
+  const pin=e.target.closest('[data-mappin]');
+  if(pin){
+    document.querySelectorAll('.map-pin').forEach(p=>p.classList.remove('active'));
+    pin.classList.add('active');
+    const p=MAP_POINTS[pin.dataset.mappin];
+    const info=document.getElementById('mapInfo');
+    info.classList.add('show');
+    info.innerHTML = `<b style="color:${p.cor}">${p.tipo}</b><h3 style="margin:6px 0;">${p.nome}</h3><p style="color:var(--text-soft);font-size:.88rem;margin:0;">${p.info}</p>
+      <a class="btn btn-outline btn-sm" style="margin-top:12px;" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.nome+' Nova Friburgo')}"><i class="fa-solid fa-diamond-turn-right"></i> Como chegar</a>`;
+  }
+  const legendItem=e.target.closest('[data-maptype]');
+  if(legendItem){
+    const type=legendItem.dataset.maptype;
+    document.querySelectorAll('.map-pin').forEach((el,i)=>{
+      el.style.display = MAP_POINTS[i].tipo===type ? 'flex' : (legendItem.classList.contains('filtered')? 'flex':'none');
+    });
+    const isFiltered = legendItem.classList.toggle('filtered');
+    document.querySelectorAll('.map-legend .item').forEach(it=>{ if(it!==legendItem) it.classList.remove('filtered'); });
+    if(!isFiltered){ document.querySelectorAll('.map-pin').forEach(el=>el.style.display='flex'); }
+  }
+});
+
+/* ============================================================
+   RENDER: NOTÍCIAS
+   ============================================================ */
+function renderNoticias(){
+  document.getElementById('noticiasGrid').innerHTML = state.noticias.map(n=>`
+    <div class="card news-card" data-aos="fade-up">
+      <span class="news-cat">${n.cat}</span><span class="news-date">${n.data}</span>
+      <h3 style="font-size:1.02rem;margin-top:8px;">${n.titulo}</h3>
+      <p style="font-size:.88rem;color:var(--text-soft);">${n.resumo}</p>
+    </div>`).join('');
+}
+
+/* ============================================================
+   RENDER: GUIA PARA PAIS
+   ============================================================ */
+const GUIDE_STEPS = [
+  {t:'Primeiros sinais', d:'Observe marcos do desenvolvimento: contato visual, fala, interação social e brincadeira simbólica.'},
+  {t:'Buscar diagnóstico', d:'Procure a UBS ou um neuropediatra/psiquiatra infantil para avaliação especializada.'},
+  {t:'Iniciar terapias', d:'Com o diagnóstico ou relatório em mãos, monte uma equipe multidisciplinar de acordo com as necessidades da criança.'},
+  {t:'Inclusão escolar', d:'Procure a escola, apresente os laudos e solicite os apoios necessários, como mediador e sala de recursos.'},
+];
+const GUIDE_FAQ = [
+  {q:'O diagnóstico precisa ser feito por um único profissional?', r:'Não. O ideal é uma avaliação multidisciplinar, envolvendo médico, psicólogo e outros especialistas conforme o caso.'},
+  {q:'A escola pode recusar a matrícula?', r:'Não. A legislação garante o direito à matrícula em escola regular, sem qualquer tipo de recusa.'},
+  {q:'Quais documentos preciso reunir desde o início?', r:'Comece guardando todos os relatórios, laudos e receitas — eles serão pedidos em várias etapas do processo.'},
+];
+const GUIDE_DOWNLOADS = [
+  {t:'Checklist: primeiros sinais do TEA', desc:'Lista para observar em casa e na escola.'},
+  {t:'Guia de documentos para benefícios', desc:'O que reunir para BPC, CIPTEA e Passe Livre.'},
+  {t:'Cartilha de inclusão escolar', desc:'Como conversar com a escola do seu filho.'},
+];
+function renderGuia(){
+  document.getElementById('guideTimeline').innerHTML = GUIDE_STEPS.map(s=>`<div class="tl-item"><h4>${s.t}</h4><p>${s.d}</p></div>`).join('');
+  document.getElementById('guideFaq').innerHTML = GUIDE_FAQ.map(f=>`<details class="faq"><summary>${f.q}</summary><p>${f.r}</p></details>`).join('');
+  document.getElementById('guideDownloads').innerHTML = GUIDE_DOWNLOADS.map(d=>`
+    <div class="download-card" data-aos="fade-up">
+      <span class="ic"><i class="fa-solid fa-file-pdf"></i></span>
+      <div style="flex:1;"><b style="font-size:.92rem;">${d.t}</b><p style="margin:2px 0 0;color:var(--text-soft);font-size:.82rem;">${d.desc}</p></div>
+      <button class="btn btn-outline btn-sm" data-download="${d.t}"><i class="fa-solid fa-download"></i></button>
+    </div>`).join('');
+}
+document.getElementById('downloadGuideBtn').addEventListener('click', ()=>downloadTextGuide('Guia completo para pais', GUIDE_STEPS.map(s=>`${s.t}\n${s.d}`).join('\n\n')));
+document.addEventListener('click', e=>{
+  const d=e.target.closest('[data-download]');
+  if(d) downloadTextGuide(d.dataset.download, 'Material gratuito do +Inclusão.\n\nEste é um conteúdo de demonstração — substitua pelo PDF oficial no painel administrativo.');
+});
+function downloadTextGuide(title, content){
+  const blob=new Blob([`${title}\n\n${content}`], {type:'text/plain'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${title}.txt`; a.click();
+  toast('Download iniciado');
+}
+
+/* ============================================================
+   RENDER: FAVORITOS
+   ============================================================ */
+function renderFavoritos(){
+  const items = state.favoritos.map(id=>{
+    return state.profissionais.find(p=>p.id===id) ? {type:'pro', data:state.profissionais.find(p=>p.id===id)} :
+           state.eventos.find(e=>e.id===id) ? {type:'evt', data:state.eventos.find(e=>e.id===id)} : null;
+  }).filter(Boolean);
+  document.getElementById('favGrid').innerHTML = items.length ?
+    items.map(i=> i.type==='pro' ? proCard(i.data) : eventCard(i.data)).join('') :
+    emptyState('Você ainda não tem favoritos', 'Toque no coração de um profissional ou evento para salvá-lo aqui.', 'fa-regular fa-heart');
+}
+
+/* ============================================================
+   RENDER: EMPREGOS
+   ============================================================ */
+function jobCard(j){
+  return `<div class="card job-card" data-aos="fade-up">
+    <div class="job-top">
+      <div>
+        <div class="pro-name">${j.cargo}</div>
+        <div class="pro-spec">${j.empresa}</div>
+      </div>
+      ${j.pcd?'<span class="job-badge"><i class="fa-solid fa-universal-access"></i> Vaga PCD</span>':''}
+    </div>
+    <p class="pro-desc" style="margin-top:10px;">${j.desc}</p>
+    <ul class="pro-meta">
+      <li><i class="fa-solid fa-layer-group"></i> ${j.area} · ${j.tipo}</li>
+      <li><i class="fa-solid fa-location-dot"></i> ${j.bairro}, Nova Friburgo</li>
+    </ul>
+    <div class="pro-foot">
+      <a class="btn btn-primary btn-sm btn-block" href="mailto:${j.contato}?subject=${encodeURIComponent('Candidatura: '+j.cargo)}"><i class="fa-solid fa-paper-plane"></i> Candidatar-se</a>
+    </div>
+  </div>`;
+}
+function renderEmpregosFilters(){
+  const areas=[...new Set(state.empregos.map(j=>j.area))];
+  const bairros=[...new Set(state.empregos.map(j=>j.bairro))];
+  populateSelectOnce(document.getElementById('jArea'), areas);
+  populateSelectOnce(document.getElementById('jBairro'), bairros);
+}
+function renderJobs(){
+  const area=document.getElementById('jArea').value;
+  const tipo=document.getElementById('jTipo').value;
+  const bairro=document.getElementById('jBairro').value;
+  const busca=document.getElementById('jBusca').value.toLowerCase();
+  let list=state.empregos.filter(j=>{
+    if(area && j.area!==area) return false;
+    if(tipo && j.tipo!==tipo) return false;
+    if(bairro && j.bairro!==bairro) return false;
+    if(busca && !j.cargo.toLowerCase().includes(busca) && !j.empresa.toLowerCase().includes(busca)) return false;
+    return true;
+  });
+  document.getElementById('jobCount').textContent = `${list.length} vaga(s) encontrada(s)`;
+  const grid=document.getElementById('jobsGrid');
+  grid.innerHTML = list.length ? list.map(jobCard).join('') : emptyState('Nenhuma vaga encontrada','Tente ajustar os filtros de busca.', 'fa-solid fa-briefcase');
+}
+function renderEmpregos(){
+  renderEmpregosFilters();
+  renderJobs();
+  document.getElementById('coursesGrid').innerHTML = SEED_CURSOS.map(c=>`
+    <div class="card" style="padding:22px;" data-aos="fade-up">
+      <span class="ic" style="background:var(--yellow);color:#3a2c00;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;"><i class="fa-solid fa-graduation-cap"></i></span>
+      <h3 style="font-size:1rem;">${c.nome}</h3>
+      <p style="color:var(--text-soft);font-size:.88rem;">${c.desc}</p>
+      <div class="event-meta"><i class="fa-solid fa-location-dot"></i> ${c.local} · <i class="fa-solid fa-clock"></i> ${c.carga}</div>
+    </div>`).join('');
+}
+['jArea','jTipo','jBairro'].forEach(id=>document.getElementById(id).addEventListener('change', renderJobs));
+document.getElementById('jBusca').addEventListener('input', renderJobs);
+
+/* ============================================================
+   ADULT MODE BANNER
+   ============================================================ */
+function updateAdultBanner(){
+  document.getElementById('adultBannerWrap').style.display = isAdultProfile() ? 'block' : 'none';
+}
+
+/* ============================================================
+   RENDER: PERFIL
+   ============================================================ */
+let selectedProfileType = '';
+document.getElementById('profileTypeCards').addEventListener('click', e=>{
+  const c=e.target.closest('.profile-type-card'); if(!c) return;
+  document.querySelectorAll('.profile-type-card').forEach(x=>x.classList.remove('selected'));
+  c.classList.add('selected');
+  selectedProfileType = c.dataset.type;
+});
+document.getElementById('profileForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  if(!selectedProfileType){ toast('Selecione quem é você', 'fa-solid fa-circle-exclamation'); return; }
+  const interesses = [...document.querySelectorAll('#profileForm .interest-check input:checked')].map(i=>i.value);
+  state.perfil = {
+    tipo: selectedProfileType,
+    nome: document.getElementById('pNome').value,
+    idade: document.getElementById('pIdade').value,
+    bairro: document.getElementById('pBairro').value,
+    interesses,
+  };
+  saveState();
+  toast('Perfil criado com sucesso!');
+  renderPerfil();
+});
+document.getElementById('pLogoutBtn').addEventListener('click', ()=>{
+  state.perfil = null; saveState(); renderPerfil(); updateAdultBanner();
+  toast('Você saiu do seu perfil');
+});
+document.getElementById('pEditBtn').addEventListener('click', ()=>{
+  state.perfil = null; saveState(); renderPerfil();
+});
+function updateProfileBtnIcon(){
+  const btn=document.getElementById('profileBtn');
+  btn.classList.toggle('on', !!state.perfil);
+  btn.innerHTML = state.perfil ? '<i class="fa-solid fa-user-check"></i>' : '<i class="fa-solid fa-user"></i>';
+}
+function renderPerfil(){
+  const createBox=document.getElementById('profileCreateBox');
+  const dash=document.getElementById('profileDash');
+  updateAdultBanner();
+  updateProfileBtnIcon();
+  if(state.perfil){
+    createBox.style.display='none';
+    dash.style.display='block';
+    const p=state.perfil;
+    document.getElementById('pAvatar').textContent = initials(p.nome||'?');
+    document.getElementById('pAvatar').style.background = colorFor(p.nome||'perfil');
+    document.getElementById('pDashNome').textContent = p.nome;
+    document.getElementById('pDashTipo').innerHTML = `<i class="fa-solid ${p.tipo==='Adulto com deficiência'?'fa-user-check':p.tipo==='Adolescente'?'fa-child-reaching':'fa-people-roof'}"></i> ${p.tipo}`;
+    document.getElementById('pDashInfo').textContent = `${p.idade} · ${p.bairro}, Nova Friburgo`;
+    document.getElementById('pDashInterests').innerHTML = (p.interesses||[]).map(i=>`<span class="chip">${i}</span>`).join('') || '<span style="color:var(--text-soft);font-size:.85rem;">Nenhum interesse selecionado ainda.</span>';
+  } else {
+    createBox.style.display='block';
+    dash.style.display='none';
+    document.getElementById('profileForm').reset();
+    document.querySelectorAll('.profile-type-card').forEach(x=>x.classList.remove('selected'));
+    selectedProfileType='';
+  }
+}
+document.getElementById('profileBtn').addEventListener('click', ()=>navigate('perfil'));
+
+/* ============================================================
+   CONTATO FORM
+   ============================================================ */
+document.getElementById('contactForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  toast('Mensagem enviada com sucesso! Retornaremos em breve.');
+  e.target.reset();
+});
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+document.getElementById('adminLoginForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  document.getElementById('adminLoginBox').style.display='none';
+  document.getElementById('adminDash').style.display='block';
+  renderAdminTab('profissionais');
+  toast('Bem-vindo(a) ao painel administrativo');
+});
+document.getElementById('adminLogoutBtn').addEventListener('click', ()=>{
+  document.getElementById('adminLoginBox').style.display='block';
+  document.getElementById('adminDash').style.display='none';
+});
+document.querySelector('.admin-dash-tabs').addEventListener('click', e=>{
+  const b=e.target.closest('[data-admintab]'); if(!b) return;
+  document.querySelectorAll('.admin-dash-tabs .chip').forEach(c=>c.classList.remove('active'));
+  b.classList.add('active');
+  renderAdminTab(b.dataset.admintab);
+});
+function renderAdminTab(tab){
+  const content=document.getElementById('adminContent');
+  if(tab==='profissionais'){
+    content.innerHTML = adminFormHTML('profissional', ['Nome','Especialidade','Bairro','Telefone']) + adminTableHTML(state.profissionais, ['nome','especialidade','bairro','telefone']);
+  } else if(tab==='eventos'){
+    content.innerHTML = adminFormHTML('evento', ['Titulo','Categoria (cat)','Data (data) AAAA-MM-DD','Local']) + adminTableHTML(state.eventos, ['titulo','cat','data','local']);
+  } else if(tab==='avisos'){
+    content.innerHTML = adminFormHTML('aviso', ['Titulo','Nivel (baixo/medio/alto)','Data','Local']) + adminTableHTML(state.avisos, ['titulo','nivel','data','local']);
+  } else if(tab==='noticias'){
+    content.innerHTML = adminFormHTML('noticia', ['Titulo','Categoria (cat)','Data','Resumo']) + adminTableHTML(state.noticias, ['titulo','cat','data','resumo']);
+  }
+  content.querySelector('form').addEventListener('submit', e=>{
+    e.preventDefault();
+    const inputs=[...e.target.querySelectorAll('input')];
+    const item={id:uid()};
+    const keyMap = {
+      profissional:['nome','especialidade','bairro','telefone'],
+      evento:['titulo','cat','data','local'],
+      aviso:['titulo','nivel','data','local'],
+      noticia:['titulo','cat','data','resumo'],
+    }[e.target.dataset.type];
+    keyMap.forEach((k,i)=>item[k]=inputs[i].value);
+    if(e.target.dataset.type==='profissional'){ Object.assign(item,{descricao:'Cadastrado via painel administrativo.', endereco:'A confirmar', horario:'A confirmar', whatsapp:'5521999999999', instagram:'', cidade:'Nova Friburgo', sus:false, particular:true, convenio:false, avaliacao:4.5}); state.profissionais.unshift(item); }
+    if(e.target.dataset.type==='evento'){ Object.assign(item,{hora:'A definir', desc:'Cadastrado via painel administrativo.', cor:colorFor(item.titulo)}); state.eventos.unshift(item); }
+    if(e.target.dataset.type==='aviso'){ Object.assign(item,{hora:'A definir', intensidade:'A definir', sugestao:'Cadastrado via painel administrativo.'}); state.avisos.unshift(item); }
+    if(e.target.dataset.type==='noticia'){ state.noticias.unshift(item); }
+    saveState();
+    toast('Cadastro salvo com sucesso');
+    renderAdminTab(tab);
+  });
+}
+function adminFormHTML(type, labels){
+  return `<form data-type="${type}" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;">
+    ${labels.map(l=>`<input type="text" placeholder="${l}" required style="flex:1;min-width:140px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);">`).join('')}
+    <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Cadastrar</button>
+  </form>`;
+}
+function adminTableHTML(list, cols){
+  return `<div style="overflow-x:auto;"><table class="admin-table"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead>
+  <tbody>${list.slice(0,12).map(item=>`<tr>${cols.map(c=>`<td>${item[c]??''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+const searchBtn=document.getElementById('searchBtn'), searchOverlay=document.getElementById('searchOverlay'), searchInput=document.getElementById('searchInput');
+searchBtn.addEventListener('click', ()=>{ searchOverlay.classList.add('open'); searchInput.focus(); });
+searchOverlay.addEventListener('click', e=>{ if(e.target===searchOverlay) searchOverlay.classList.remove('open'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') searchOverlay.classList.remove('open'); });
+searchInput.addEventListener('input', ()=>{
+  const q=searchInput.value.toLowerCase().trim();
+  const results=document.getElementById('searchResults');
+  if(!q){ results.innerHTML=''; return; }
+  const pros = state.profissionais.filter(p=>p.nome.toLowerCase().includes(q)||p.especialidade.toLowerCase().includes(q)||p.bairro.toLowerCase().includes(q)).slice(0,5);
+  const evs = state.eventos.filter(e=>e.titulo.toLowerCase().includes(q)).slice(0,3);
+  if(!pros.length && !evs.length){ results.innerHTML='<div class="search-empty">Nenhum resultado encontrado.</div>'; return; }
+  results.innerHTML = [
+    ...pros.map(p=>`<div class="search-result" data-nav="profissionais" data-close-search="1"><span class="avatar" style="width:38px;height:38px;font-size:.8rem;background:${colorFor(p.nome)}">${initials(p.nome)}</span><div><b>${p.nome}</b><div style="font-size:.8rem;color:var(--text-soft);">${p.especialidade} · ${p.bairro}</div></div></div>`),
+    ...evs.map(ev=>`<div class="search-result" data-nav="eventos" data-close-search="1"><span class="avatar" style="width:38px;height:38px;font-size:.8rem;background:${ev.cor}"><i class="fa-solid fa-calendar"></i></span><div><b>${ev.titulo}</b><div style="font-size:.8rem;color:var(--text-soft);">${ev.local} · ${ev.data}</div></div></div>`),
+  ].join('');
+});
+document.addEventListener('click', e=>{ if(e.target.closest('[data-close-search]')) searchOverlay.classList.remove('open'); });
+
+/* ============================================================
+   FAVORITOS BUTTON (header)
+   ============================================================ */
+document.getElementById('favBtn').addEventListener('click', ()=>navigate('favoritos'));
+
+/* ============================================================
+   THEME / CONTRAST / FONT SIZE / TTS
+   ============================================================ */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('themeBtn').innerHTML = state.theme==='dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  document.getElementById('themeBtn').classList.toggle('on', state.theme==='dark');
+}
+document.getElementById('themeBtn').addEventListener('click', ()=>{
+  state.theme = state.theme==='dark' ? 'light' : 'dark';
+  saveState(); applyTheme();
+});
+function applyFont(){ document.documentElement.style.setProperty('--fs-scale', state.fontScale); }
+document.getElementById('fontInc').addEventListener('click', ()=>{ state.fontScale=Math.min(1.3, state.fontScale+0.1); saveState(); applyFont(); });
+document.getElementById('fontDec').addEventListener('click', ()=>{ state.fontScale=Math.max(0.85, state.fontScale-0.1); saveState(); applyFont(); });
+function applyContrast(){
+  document.body.classList.toggle('contrast', state.contrast);
+  document.getElementById('contrastBtn').classList.toggle('on', state.contrast);
+}
+document.getElementById('contrastBtn').addEventListener('click', ()=>{ state.contrast=!state.contrast; saveState(); applyContrast(); });
+document.getElementById('readBtn').addEventListener('click', ()=>{
+  if(!('speechSynthesis' in window)){ toast('Leitor de texto não é suportado neste navegador'); return; }
+  if(speechSynthesis.speaking){ speechSynthesis.cancel(); toast('Leitura interrompida'); return; }
+  const activeView=document.querySelector('.view.active');
+  const text=activeView.innerText.slice(0,1800);
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.lang='pt-BR';
+  speechSynthesis.speak(utter);
+  toast('Lendo conteúdo da página...');
+});
+
+/* mobile menu */
+document.getElementById('menuToggle').addEventListener('click', ()=>document.getElementById('mainNav').classList.toggle('open'));
+
+/* ============================================================
+   INIT
+   ============================================================ */
+applyTheme(); applyFont(); applyContrast(); updateProfileBtnIcon();
+AOS.init({duration:520, once:true, offset:40});
+const startView = VALID_VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+navigate(startView);
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+</script>
+</body>
+</html>
